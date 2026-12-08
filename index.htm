@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>聖誕薑餅人工作坊 🎄 Gingerbread Workshop</title>
+    <style>
+        :root {
+            --festive-red: #d32f2f;
+            --festive-dark-red: #9a0007;
+            --festive-green: #2e7d32;
+            --festive-light-green: #60ad5e;
+            --festive-gold: #ffd54f;
+            --cream-bg: #fff8e7;
+            --wood-light: #8d6e63;
+            --wood-dark: #5d4037;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            font-family: "jf-openhuninn", "PingFang HK", "Microsoft JhengHei", "Heiti TC", sans-serif;
+            background: radial-gradient(circle at top, #b71c1c, #4a0000);
+            color: #3e2723;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Animated Snowflakes */
+        .snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -20px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1rem;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-20px) rotate(0deg); }
+            100% { transform: translateY(105dvh) rotate(360deg); }
+        }
+
+        /* Compact Header */
+        header {
+            position: relative;
+            z-index: 2;
+            flex-shrink: 0;
+            text-align: center;
+            padding: 5px 10px;
+            background: repeating-linear-gradient(
+                45deg,
+                #c62828,
+                #c62828 16px,
+                #ffffff 16px,
+                #ffffff 32px,
+                #2e7d32 32px,
+                #2e7d32 48px,
+                #ffffff 48px,
+                #ffffff 64px
+            );
+            box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+        }
+
+        .header-banner {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--cream-bg);
+            padding: 4px 18px;
+            border-radius: 40px;
+            border: 3px solid var(--festive-gold);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .header-banner h1 {
+            margin: 0;
+            font-size: clamp(1rem, 2.2vw, 1.35rem);
+            color: var(--festive-red);
+        }
+
+        .header-banner p {
+            margin: 0;
+            font-size: clamp(0.75rem, 1.4vw, 0.9rem);
+            color: var(--festive-green);
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .header-banner p {
+                display: none;
+            }
+        }
+
+        /* Main One-Page No-Scroll Layout */
+        .app-container {
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 8px 10px;
+            display: grid;
+            grid-template-columns: 1fr 270px;
+            gap: 10px;
+        }
+
+        /* Portrait Tablet & Phone Layout: Main Workshop on Top, Compact Shelf Dock at Bottom */
+        @media (max-width: 820px) {
+            .app-container {
+                grid-template-columns: 1fr;
+                grid-template-rows: 1fr auto;
+                gap: 6px;
+                padding: 6px 8px;
+            }
+        }
+
+        /* Card Panels */
+        .panel {
+            background: var(--cream-bg);
+            border-radius: 18px;
+            border: 4px solid var(--festive-gold);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+            padding: 8px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .main-panel {
+            justify-content: space-between;
+        }
+
+        /* Mode Indicator */
+        .step-badge {
+            flex-shrink: 0;
+            background: var(--festive-green);
+            color: white;
+            padding: 3px 14px;
+            border-radius: 16px;
+            font-weight: bold;
+            font-size: clamp(0.78rem, 1.5vw, 0.92rem);
+            margin-bottom: 4px;
+        }
+
+        /* Compact Toolbar */
+        .toolbar {
+            flex-shrink: 0;
+            width: 100%;
+            background: #fff;
+            border-radius: 12px;
+            padding: 6px 8px;
+            margin-bottom: 6px;
+            border: 2px dashed #d7ccc8;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 12px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .tool-group {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: nowrap;
+        }
+
+        .tool-label {
+            font-weight: bold;
+            font-size: 0.8rem;
+            color: #5d4037;
+            white-space: nowrap;
+        }
+
+        /* Buttons & Swatches */
+        .swatch-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            border-radius: 20px;
+            border: 2px solid transparent;
+            background: #f5f5f5;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.78rem;
+            white-space: nowrap;
+            transition: transform 0.1s, border-color 0.1s;
+        }
+
+        .swatch-btn.active {
+            border-color: #ff6f00;
+            background: #fff3e0;
+            box-shadow: 0 2px 5px rgba(255, 111, 0, 0.25);
+        }
+
+        .color-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(0,0,0,0.25);
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .size-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid #bcaaa4;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .size-btn.active {
+            border-color: var(--festive-red);
+            background: #ffebee;
+        }
+
+        /* Flexible Stage Area */
+        .stage-wrapper {
+            position: relative;
+            width: 100%;
+            flex: 1;
+            min-height: 150px;
+            background: radial-gradient(circle, #ffffff 0%, #f3e5ab 100%);
+            border-radius: 16px;
+            border: 3px solid #d7ccc8;
+            box-shadow: inset 0 3px 10px rgba(0,0,0,0.08);
+            overflow: hidden;
+            touch-action: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stage-wrapper.play-mode-bg {
+            background: linear-gradient(180deg, #e3f2fd 0%, #ffffff 70%, #e0f7fa 100%);
+            border-color: #81d4fa;
+        }
+
+        #gingerbread-actor {
+            position: relative;
+            height: 92%;
+            max-height: 360px;
+            aspect-ratio: 320 / 380;
+            touch-action: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #gb-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            cursor: crosshair;
+            transform-origin: center center;
+        }
+
+        /* Starfall-style Jump & Flip Animations */
+        @keyframes jumpAndFlipAnim {
+            0%   { transform: translateY(0) rotate(0deg) scale(1); }
+            15%  { transform: translateY(8px) rotate(0deg) scale(1.06, 0.92); }
+            45%  { transform: translateY(-65px) rotate(180deg) scale(1.04); }
+            75%  { transform: translateY(-30px) rotate(360deg) scale(1); }
+            90%  { transform: translateY(4px) rotate(360deg) scale(1.04, 0.95); }
+            100% { transform: translateY(0) rotate(360deg) scale(1); }
+        }
+
+        @keyframes doubleJumpAnim {
+            0%   { transform: translateY(0) scale(1); }
+            20%  { transform: translateY(-55px) scale(1.05) rotate(-8deg); }
+            40%  { transform: translateY(0) scale(1.06, 0.92) rotate(0deg); }
+            65%  { transform: translateY(-70px) scale(1.06) rotate(12deg); }
+            85%  { transform: translateY(4px) scale(1.04, 0.95) rotate(0deg); }
+            100% { transform: translateY(0) scale(1) rotate(0deg); }
+        }
+
+        #gb-canvas.anim-flip {
+            animation: jumpAndFlipAnim 0.85s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        #gb-canvas.anim-jump {
+            animation: doubleJumpAnim 0.75s ease-in-out;
+        }
+
+        .play-cursor #gb-canvas {
+            cursor: grab;
+        }
+
+        .play-cursor #gb-canvas:active {
+            cursor: grabbing;
+        }
+
+        /* Speech Bubble (Supports Matching Strength & Weakness Text) */
+        .speech-bubble {
+            position: absolute;
+            top: 4px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            background: #ffffff;
+            color: var(--festive-red);
+            border: 3px solid var(--festive-red);
+            padding: 6px 14px;
+            border-radius: 18px;
+            font-weight: bold;
+            font-size: clamp(0.78rem, 1.5vw, 0.92rem);
+            line-height: 1.3;
+            max-width: min(310px, 86vw);
+            width: max-content;
+            white-space: normal;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+            pointer-events: none;
+            transition: transform 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.2s, color 0.2s;
+            z-index: 10;
+        }
+
+        .speech-bubble.bubble-strength {
+            border-color: var(--festive-green);
+            color: #1b5e20;
+            background: #f1f8e9;
+        }
+
+        .speech-bubble.bubble-weakness {
+            border-color: var(--festive-red);
+            color: #b71c1c;
+            background: #ffebee;
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -9px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 9px 9px 0;
+            border-style: solid;
+            border-color: currentColor transparent;
+            display: block;
+            width: 0;
+        }
+
+        .speech-bubble.show {
+            transform: translateX(-50%) scale(1);
+        }
+
+        /* Action Buttons */
+        .action-bar {
+            flex-shrink: 0;
+            margin-top: 6px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .btn {
+            padding: 6px 13px;
+            border-radius: 22px;
+            border: none;
+            font-size: clamp(0.78rem, 1.5vw, 0.92rem);
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 3px 0 rgba(0,0,0,0.2);
+            transition: transform 0.1s;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+
+        .btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 rgba(0,0,0,0.2);
+        }
+
+        .btn-green { background: var(--festive-green); color: white; }
+        .btn-red { background: var(--festive-red); color: white; }
+        .btn-gold { background: #ff8f00; color: white; }
+        .btn-purple { background: #7b1fa2; color: white; }
+        .btn-outline { background: white; color: #5d4037; border: 2px solid #bcaaa4; }
+
+        /* Play Mode Info Card (Compact for No-Scroll) */
+        .play-controls {
+            display: none;
+            flex-shrink: 0;
+            width: 100%;
+            margin-top: 6px;
+            background: #fff;
+            border-radius: 14px;
+            padding: 8px 10px;
+            border: 2px solid var(--festive-gold);
+        }
+
+        .play-controls.active {
+            display: block;
+        }
+
+        .top-play-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+
+        .name-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .name-input {
+            padding: 4px 10px;
+            font-size: 0.9rem;
+            border-radius: 18px;
+            border: 2px solid #ffb74d;
+            outline: none;
+            width: 140px;
+            text-align: center;
+            font-weight: bold;
+            color: #3e2723;
+        }
+
+        .stats-card {
+            background: #fff8e1;
+            border-radius: 10px;
+            padding: 6px 10px;
+            border: 1.5px dashed #ffb300;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            text-align: left;
+        }
+
+        .stat-box {
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: clamp(0.74rem, 1.3vw, 0.85rem);
+            line-height: 1.25;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .stat-box:active {
+            transform: scale(0.98);
+        }
+
+        .stat-strength {
+            background: #e8f5e9;
+            border-left: 4px solid #2e7d32;
+            color: #1b5e20;
+        }
+
+        .stat-weakness {
+            background: #ffebee;
+            border-left: 4px solid #c62828;
+            color: #b71c1c;
+        }
+
+        .story-prompt-box {
+            margin-top: 5px;
+            background: #fff3e0;
+            border: 1.5px solid #ffb74d;
+            border-radius: 8px;
+            padding: 4px 8px;
+            font-size: clamp(0.72rem, 1.25vw, 0.82rem);
+            color: #e65100;
+            line-height: 1.25;
+            text-align: left;
+        }
+
+        .hint-banner {
+            flex-shrink: 0;
+            background: #e3f2fd;
+            color: #0d47a1;
+            padding: 3px 12px;
+            border-radius: 14px;
+            font-size: clamp(0.72rem, 1.3vw, 0.82rem);
+            font-weight: bold;
+            margin-bottom: 4px;
+            text-align: center;
+        }
+
+        /* Wooden Collection Shelf */
+        .shelf-panel {
+            background: #4e342e;
+            border: 4px solid #3e2723;
+            color: #fff8e7;
+            justify-content: flex-start;
+        }
+
+        .shelf-header {
+            width: 100%;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 4px;
+            flex-shrink: 0;
+        }
+
+        .shelf-title {
+            font-size: clamp(0.9rem, 1.6vw, 1.1rem);
+            color: var(--festive-gold);
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        .shelf-subtitle {
+            font-size: 0.72rem;
+            color: #d7ccc8;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .shelf-rack {
+            width: 100%;
+            flex: 1;
+            min-height: 0;
+            background: #3e2723;
+            border-radius: 12px;
+            padding: 8px;
+            box-shadow: inset 0 4px 12px rgba(0,0,0,0.6);
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            align-content: start;
+            overflow-y: auto;
+        }
+
+        /* Horizontal compact shelf strip on portrait phones/tablets */
+        @media (max-width: 820px) {
+            .shelf-panel {
+                padding: 6px 10px;
+            }
+            .shelf-rack {
+                display: flex;
+                flex-direction: row;
+                overflow-x: auto;
+                overflow-y: hidden;
+                height: 86px;
+                flex: none;
+                padding: 6px;
+                gap: 8px;
+                align-items: center;
+            }
+        }
+
+        .shelf-empty {
+            grid-column: 1 / -1;
+            width: 100%;
+            text-align: center;
+            padding: 12px 8px;
+            color: #a1887f;
+            font-size: 0.8rem;
+        }
+
+        .shelf-item {
+            background: linear-gradient(180deg, #6d4c41 0%, #5d4037 85%, #8d6e63 85%, #4e342e 100%);
+            border-radius: 10px;
+            padding: 6px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.35);
+            border: 2px solid #8d6e63;
+            transition: transform 0.12s, border-color 0.12s;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 820px) {
+            .shelf-item {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                padding: 4px 8px;
+                height: 70px;
+                text-align: left;
+            }
+        }
+
+        .shelf-item:hover {
+            border-color: var(--festive-gold);
+        }
+
+        .shelf-item img {
+            width: 64px;
+            height: 74px;
+            object-fit: contain;
+            filter: drop-shadow(0 3px 3px rgba(0,0,0,0.35));
+        }
+
+        @media (max-width: 820px) {
+            .shelf-item img {
+                width: 46px;
+                height: 56px;
+            }
+        }
+
+        .shelf-item-info {
+            min-width: 0;
+            max-width: 110px;
+        }
+
+        .shelf-item-name {
+            font-weight: bold;
+            font-size: 0.8rem;
+            color: #fff8e7;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .shelf-item-tag {
+            display: inline-block;
+            margin-top: 2px;
+            font-size: 0.68rem;
+            background: rgba(0,0,0,0.35);
+            color: #ffe082;
+            padding: 2px 6px;
+            border-radius: 8px;
+            max-width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Falling Snowflakes Background -->
+<div class="snow-container" id="snow-container"></div>
+
+<header>
+    <div class="header-banner">
+        <h1>🎄 聖誕薑餅人工作坊 🍪</h1>
+        <p>設計專屬你嘅薑餅人，同佢一齊玩同埋創作出發冒險故事啦！</p>
+    </div>
+</header>
+
+<main class="app-container">
+    <!-- Main Interactive Workshop Panel -->
+    <section class="panel main-panel">
+        <div class="step-badge" id="mode-badge">步驟 1：揀餅底同埋畫糖霜裝飾 🎨</div>
+
+        <!-- Decorating Toolbar -->
+        <div class="toolbar" id="decorate-toolbar">
+            <!-- Base Color Picker -->
+            <div class="tool-group">
+                <span class="tool-label">🍪 餅底：</span>
+                <button class="swatch-btn" data-base="pale" onclick="selectBase('pale')">
+                    <span class="color-dot" style="background: #eab676;"></span>淺色
+                </button>
+                <button class="swatch-btn active" data-base="golden" onclick="selectBase('golden')">
+                    <span class="color-dot" style="background: #c67d3b;"></span>金黃
+                </button>
+                <button class="swatch-btn" data-base="dark" onclick="selectBase('dark')">
+                    <span class="color-dot" style="background: #5c3a21;"></span>朱古力
+                </button>
+            </div>
+
+            <!-- Icing Color Picker -->
+            <div class="tool-group">
+                <span class="tool-label">🖍️ 糖霜：</span>
+                <button class="swatch-btn active" data-icing="#ffffff" onclick="selectIcing('#ffffff', this)">
+                    <span class="color-dot" style="background: #ffffff;"></span>白
+                </button>
+                <button class="swatch-btn" data-icing="#e53935" onclick="selectIcing('#e53935', this)">
+                    <span class="color-dot" style="background: #e53935;"></span>紅
+                </button>
+                <button class="swatch-btn" data-icing="#43a047" onclick="selectIcing('#43a047', this)">
+                    <span class="color-dot" style="background: #43a047;"></span>綠
+                </button>
+            </div>
+
+            <!-- Brush Size -->
+            <div class="tool-group">
+                <span class="tool-label">粗幼：</span>
+                <button class="size-btn" onclick="selectSize(6, this)" title="幼線">
+                    <span style="width:5px;height:5px;background:#5d4037;border-radius:50%;display:block;"></span>
+                </button>
+                <button class="size-btn active" onclick="selectSize(12, this)" title="中線">
+                    <span style="width:10px;height:10px;background:#5d4037;border-radius:50%;display:block;"></span>
+                </button>
+                <button class="size-btn" onclick="selectSize(20, this)" title="粗糖霜">
+                    <span style="width:15px;height:15px;background:#5d4037;border-radius:50%;display:block;"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Hint Banner in Play Mode -->
+        <div class="hint-banner" id="play-hint" style="display: none;">
+            👋 摸下薑餅人或撳下面能力卡，佢會講出自己嘅強項同弱點！亦可以拖曳帶佢行～
+        </div>
+
+        <!-- Stage Area -->
+        <div class="stage-wrapper" id="stage-wrapper">
+            <div id="gingerbread-actor">
+                <div class="speech-bubble" id="speech-bubble">哈囉！聖誕快樂！🎄</div>
+                <canvas id="gb-canvas" width="320" height="380"></canvas>
+            </div>
+        </div>
+
+        <!-- Decorate Mode Buttons -->
+        <div class="action-bar" id="decorate-actions">
+            <button class="btn btn-outline" onclick="undoStroke()">↩️ 復原上一筆</button>
+            <button class="btn btn-outline" onclick="clearIcing()">🧹 清除糖霜</button>
+            <button class="btn btn-green" onclick="finishDecorating()">✨ 完成裝飾！</button>
+        </div>
+
+        <!-- Play & Name Mode Controls -->
+        <div class="play-controls" id="play-controls">
+            <div class="top-play-row">
+                <div class="name-group">
+                    <label for="gb-name" style="font-weight:bold;font-size:0.85rem;">🏷️ 名字：</label>
+                    <input type="text" id="gb-name" class="name-input" placeholder="薑餅人名字" maxlength="12" value="快樂薑餅仔" oninput="updateStoryPrompt()">
+                </div>
+                <button class="btn btn-outline" style="padding:4px 10px;font-size:0.78rem;" onclick="rollTraits()">🎲 重新抽強項與弱點</button>
+            </div>
+
+            <div class="stats-card">
+                <div class="stats-grid">
+                    <div class="stat-box stat-strength" onclick="speakStrength()" title="撳一下聽薑餅人講強項！">
+                        <strong>💪 強項（撳我識講嘢）：</strong>
+                        <div id="strength-text" style="font-weight:bold;">載入中...</div>
+                    </div>
+                    <div class="stat-box stat-weakness" onclick="speakWeakness()" title="撳一下聽薑餅人講弱點！">
+                        <strong>💦 弱點（撳我識講嘢）：</strong>
+                        <div id="weakness-text" style="font-weight:bold;">載入中...</div>
+                    </div>
+                </div>
+                <div class="story-prompt-box" id="story-prompt-box">
+                    💡 <strong>故事小靈感：</strong>載入中...
+                </div>
+            </div>
+
+            <div class="action-bar">
+                <button class="btn btn-gold" onclick="triggerWaveAndHi()">👋 揮手傾偈</button>
+                <button class="btn btn-purple" onclick="triggerJumpAndFlip()">🤸 跳起翻筋斗</button>
+                <button class="btn btn-red" onclick="saveToShelf()">📥 放上收藏架</button>
+                <button class="btn btn-green" onclick="startNewGingerbread()">➕ 整新薑餅人</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Right / Bottom Panel: Wooden Collection Shelf -->
+    <aside class="panel shelf-panel">
+        <div class="shelf-header">
+            <h2 class="shelf-title">🪵 薑餅人收藏架</h2>
+            <p class="shelf-subtitle">撳一下叫佢出嚟玩（重整網頁清空）</p>
+        </div>
+        <div class="shelf-rack" id="shelf-rack">
+            <div class="shelf-empty" id="shelf-empty">
+                暫時未有收藏～畫完放上嚟啦！🍪
+            </div>
+        </div>
+    </aside>
+</main>
+
+<script>
+    /* ==========================================
+       1. FESTIVE SNOWFLAKES GENERATOR
+    ========================================== */
+    const snowContainer = document.getElementById('snow-container');
+    const snowSymbols = ['❄', '❅', '❆', '•'];
+    for (let i = 0; i < 20; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'snowflake';
+        flake.textContent = snowSymbols[Math.floor(Math.random() * snowSymbols.length)];
+        flake.style.left = Math.random() * 100 + 'vw';
+        flake.style.animationDuration = (6 + Math.random() * 8) + 's';
+        flake.style.animationDelay = (Math.random() * 5) + 's';
+        flake.style.fontSize = (0.7 + Math.random() * 0.9) + 'rem';
+        snowContainer.appendChild(flake);
+    }
+
+    /* ==========================================
+       2. GAME STATE & 15 STORY-PROMPTING TRAITS (NO BRACKETS)
+    ========================================== */
+    const BASE_COLORS = {
+        pale:   { fill: '#eab676', border: '#c68b45', label: '原味淺色' },
+        golden: { fill: '#c67d3b', border: '#8f5219', label: '經典金黃' },
+        dark:   { fill: '#5c3a21', border: '#38200f', label: '濃郁朱古力' }
+    };
+
+    // 15 Strengths designed to prompt story events
+    const STRENGTH_POOL = [
+        '識聽小動物講嘢，收到森林求救信 🐿️',
+        '跑得快過聖誕鹿車，可以趕去救人 ⚡',
+        '身上的糖霜識發光，喺黑夜入面照路 🌟',
+        '歌聲可以令發嬲嘅怪獸即刻瞓著 🎶',
+        '聞到一里外嘅秘密通道同埋寶藏 👃',
+        '識變出彩虹糖霜橋，幫大家過河 🌈',
+        '有一雙順風耳，聽到遠處傳嚟嘅呼救聲 👂',
+        '身上的朱古力鈕扣係打開神秘大門嘅鎖匙 🗝️',
+        '識同玩具士兵傾偈，組織救援小隊 💂',
+        '身體薄過紙，可以喺門縫底下鑽過去 🚪',
+        '額頭粒糖霜識指路，永遠唔會迷路 🧭',
+        '一笑就會令周圍結冰嘅地方變返溫暖 ☀️',
+        '識吹出超大泡泡糖，帶朋友飛上天 🫧',
+        '記憶力超強，背晒成座聖誕城堡嘅地圖 🗺️',
+        '大聲一叫就可以喚醒沉睡緊嘅聖誕精靈 📣'
+    ];
+
+    // 15 Weaknesses without any brackets
+    const WEAKNESS_POOL = [
+        '怕水 💧',
+        '怕黑 🌑',
+        '唔識跳起 🦘',
+        '怕聖誕老人 🎅',
+        '一見到熱牛奶就會暈陀陀 ☕',
+        '身上的香氣太濃，引嚟貪食嘅小狗追住跑 🐶',
+        '一講大話或者緊張，個鼻粒糖霜就會甩落嚟 😱',
+        '行得太快隻腳會甩餅碎，留低晒腳印俾人發現 🐾',
+        '太鍾意閃令令嘅嘢，見到聖誕波波就唔記得做任務 ✨',
+        '一打乞嗤就會吹熄晒周圍嘅蠟燭，搞到周圍黑媽媽 🤧',
+        '隻手太短，永遠撳唔到高處嘅開門掣 🔘',
+        '好驚老鼠仔，聽到吱吱聲就會嚇到動彈不得 🐭',
+        '一聽到聖誕鐘聲就會忍唔住跳舞停唔到 🔔',
+        '喺暖爐旁邊留太耐，身上的糖霜就會開始融化 🔥',
+        '方向感極差，一轉彎就會行錯入神秘閣樓 🌀'
+    ];
+
+    let mode = 'decorate';
+    let currentBase = 'golden';
+    let currentIcingColor = '#ffffff';
+    let currentBrushSize = 12;
+
+    let strokes = [];
+    let currentStroke = null;
+    let isDrawing = false;
+
+    let currentTraits = {
+        strength: '',
+        weakness: ''
+    };
+
+    let waveAngle = 0;
+    let isWaving = false;
+    let waveStartTime = 0;
+
+    let isDraggingActor = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let actorOffsetX = 0;
+    let actorOffsetY = 0;
+    let pointerMovedDistance = 0;
+
+    let shelfCollection = [];
+
+    /* ==========================================
+       3. CANVAS & GEOMETRY SETUP
+    ========================================== */
+    const canvas = document.getElementById('gb-canvas');
+    const ctx = canvas.getContext('2d');
+    const actor = document.getElementById('gingerbread-actor');
+    const stageWrapper = document.getElementById('stage-wrapper');
+    const speechBubble = document.getElementById('speech-bubble');
+
+    const RIGHT_SHOULDER = { x: 195, y: 145 };
+    const RIGHT_HAND_BASE = { x: 268, y: 125 };
+
+    function isPointOnRightArm(x, y) {
+        const A = RIGHT_SHOULDER;
+        const B = RIGHT_HAND_BASE;
+        const ABx = B.x - A.x;
+        const ABy = B.y - A.y;
+        const APx = x - A.x;
+        const APy = y - A.y;
+        const ab2 = ABx * ABx + ABy * ABy;
+        let t = (APx * ABx + APy * ABy) / ab2;
+        t = Math.max(0, Math.min(1, t));
+        const closestX = A.x + t * ABx;
+        const closestY = A.y + t * ABy;
+        const dist = Math.hypot(x - closestX, y - closestY);
+        return dist <= 28 && x > 188;
+    }
+
+    function renderGingerbread() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const palette = BASE_COLORS[currentBase];
+
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        // --- 1. Draw Main Body Outline & Base ---
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.22)';
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetY = 5;
+
+        ctx.strokeStyle = palette.border;
+        ctx.lineWidth = 48;
+        ctx.beginPath();
+        ctx.moveTo(125, 145);
+        ctx.lineTo(52, 135);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(138, 220);
+        ctx.lineTo(105, 325);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(182, 220);
+        ctx.lineTo(215, 325);
+        ctx.stroke();
+
+        ctx.fillStyle = palette.border;
+        ctx.beginPath();
+        ctx.arc(160, 78, 52, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.roundRect(114, 114, 92, 122, 38);
+        ctx.fill();
+        ctx.restore();
+
+        // --- Inner Fill of Main Body ---
+        ctx.save();
+        ctx.strokeStyle = palette.fill;
+        ctx.lineWidth = 40;
+        ctx.beginPath();
+        ctx.moveTo(125, 145);
+        ctx.lineTo(52, 135);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(138, 220);
+        ctx.lineTo(105, 325);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(182, 220);
+        ctx.lineTo(215, 325);
+        ctx.stroke();
+
+        ctx.fillStyle = palette.fill;
+        ctx.beginPath();
+        ctx.arc(160, 78, 48, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.roundRect(118, 118, 84, 115, 35);
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(255, 138, 128, 0.35)';
+        ctx.beginPath();
+        ctx.arc(132, 86, 9, 0, Math.PI * 2);
+        ctx.arc(188, 86, 9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // --- 2. Draw Body Icing Strokes ---
+        const allStrokes = currentStroke ? [...strokes, currentStroke] : strokes;
+        allStrokes.forEach(stroke => {
+            drawStrokeSegment(stroke, 'body');
+        });
+
+        // --- 3. Draw Waving Right Arm ---
+        ctx.save();
+        ctx.translate(RIGHT_SHOULDER.x, RIGHT_SHOULDER.y);
+        ctx.rotate(waveAngle);
+        ctx.translate(-RIGHT_SHOULDER.x, -RIGHT_SHOULDER.y);
+
+        ctx.strokeStyle = palette.border;
+        ctx.lineWidth = 48;
+        ctx.beginPath();
+        ctx.moveTo(RIGHT_SHOULDER.x, RIGHT_SHOULDER.y);
+        ctx.lineTo(RIGHT_HAND_BASE.x, RIGHT_HAND_BASE.y);
+        ctx.stroke();
+
+        ctx.strokeStyle = palette.fill;
+        ctx.lineWidth = 40;
+        ctx.beginPath();
+        ctx.moveTo(RIGHT_SHOULDER.x, RIGHT_SHOULDER.y);
+        ctx.lineTo(RIGHT_HAND_BASE.x, RIGHT_HAND_BASE.y);
+        ctx.stroke();
+
+        ctx.fillStyle = palette.fill;
+        ctx.beginPath();
+        ctx.arc(RIGHT_SHOULDER.x - 5, RIGHT_SHOULDER.y, 22, 0, Math.PI * 2);
+        ctx.fill();
+
+        allStrokes.forEach(stroke => {
+            drawStrokeSegment(stroke, 'rightArm');
+        });
+
+        ctx.restore();
+    }
+
+    function drawStrokeSegment(stroke, targetPart) {
+        const pts = stroke.points;
+        if (!pts || pts.length === 0) return;
+
+        ctx.save();
+        ctx.strokeStyle = stroke.color;
+        ctx.fillStyle = stroke.color;
+        ctx.lineWidth = stroke.size;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.2)';
+        ctx.shadowBlur = 3;
+        ctx.shadowOffsetY = 2;
+
+        if (pts.length === 1) {
+            if (pts[0].part === targetPart) {
+                ctx.beginPath();
+                ctx.arc(pts[0].x, pts[0].y, stroke.size / 2, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.restore();
+            return;
+        }
+
+        ctx.beginPath();
+        let pathStarted = false;
+        for (let i = 0; i < pts.length; i++) {
+            const p = pts[i];
+            if (p.part === targetPart) {
+                if (!pathStarted) {
+                    ctx.moveTo(p.x, p.y);
+                    pathStarted = true;
+                } else {
+                    ctx.lineTo(p.x, p.y);
+                }
+            } else {
+                pathStarted = false;
+            }
+        }
+        ctx.stroke();
+        ctx.restore();
+    }
+
+    /* ==========================================
+       4. POINTER / TOUCH EVENTS (DRAWING & PLAY)
+    ========================================== */
+    function getCanvasCoordinates(e) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        return {
+            x: (e.clientX - rect.left) * scaleX,
+            y: (e.clientY - rect.top) * scaleY
+        };
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        canvas.setPointerCapture(e.pointerId);
+
+        if (mode === 'decorate') {
+            isDrawing = true;
+            const pos = getCanvasCoordinates(e);
+            const part = isPointOnRightArm(pos.x, pos.y) ? 'rightArm' : 'body';
+            currentStroke = {
+                color: currentIcingColor,
+                size: currentBrushSize,
+                points: [{ x: pos.x, y: pos.y, part }]
+            };
+            renderGingerbread();
+        } else if (mode === 'play') {
+            isDraggingActor = true;
+            pointerMovedDistance = 0;
+            dragStartX = e.clientX - actorOffsetX;
+            dragStartY = e.clientY - actorOffsetY;
+        }
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+        if (mode === 'decorate' && isDrawing && currentStroke) {
+            e.preventDefault();
+            const pos = getCanvasCoordinates(e);
+            const part = isPointOnRightArm(pos.x, pos.y) ? 'rightArm' : 'body';
+            currentStroke.points.push({ x: pos.x, y: pos.y, part });
+            renderGingerbread();
+        } else if (mode === 'play' && isDraggingActor) {
+            e.preventDefault();
+            const newOffsetX = e.clientX - dragStartX;
+            const newOffsetY = e.clientY - dragStartY;
+            pointerMovedDistance += Math.hypot(newOffsetX - actorOffsetX, newOffsetY - actorOffsetY);
+
+            const maxX = Math.max(20, (stageWrapper.clientWidth - actor.clientWidth) / 2);
+            const maxY = Math.max(15, (stageWrapper.clientHeight - actor.clientHeight) / 2);
+            actorOffsetX = Math.max(-maxX, Math.min(maxX, newOffsetX));
+            actorOffsetY = Math.max(-maxY, Math.min(maxY, newOffsetY));
+
+            actor.style.transform = `translate(${actorOffsetX}px, ${actorOffsetY}px)`;
+        }
+    });
+
+    function handlePointerEnd(e) {
+        if (mode === 'decorate' && isDrawing) {
+            isDrawing = false;
+            if (currentStroke) {
+                strokes.push(currentStroke);
+                currentStroke = null;
+            }
+            renderGingerbread();
+        } else if (mode === 'play' && isDraggingActor) {
+            isDraggingActor = false;
+            if (pointerMovedDistance < 18) {
+                triggerPetAction();
+            }
+        }
+    }
+
+    canvas.addEventListener('pointerup', handlePointerEnd);
+    canvas.addEventListener('pointercancel', handlePointerEnd);
+
+    /* ==========================================
+       5. WAVING, JUMP/FLIP & TRAIT-MATCHING SPEECH BUBBLE
+    ========================================== */
+    let speechTimeout = null;
+    let toggleFlipNext = true;
+    let nextTraitTalkToggle = 'both'; // alternates between 'strength', 'weakness', and 'both'
+
+    function showSpeechBubble(customMessage, bubbleType = 'default') {
+        const nameInput = document.getElementById('gb-name').value.trim() || '薑餅仔';
+        speechBubble.textContent = `${nameInput}：「${customMessage}」`;
+        speechBubble.classList.remove('bubble-strength', 'bubble-weakness');
+        if (bubbleType === 'strength') speechBubble.classList.add('bubble-strength');
+        if (bubbleType === 'weakness') speechBubble.classList.add('bubble-weakness');
+        speechBubble.classList.add('show');
+
+        if (speechTimeout) clearTimeout(speechTimeout);
+        speechTimeout = setTimeout(() => {
+            speechBubble.classList.remove('show');
+        }, 3800);
+    }
+
+    // Generate speech bubble text that matches the current gingerbread's strength and/or weakness
+    function getTraitSpeech(modeType) {
+        const s = currentTraits.strength || '跑得快';
+        const w = currentTraits.weakness || '怕水 💧';
+
+        if (modeType === 'strength') {
+            return {
+                text: `我最叻係「${s}」！有咩難題交俾我啦！💪`,
+                type: 'strength'
+            };
+        } else if (modeType === 'weakness') {
+            return {
+                text: `哎呀～我嘅弱點係「${w}」，千祈唔好俾我遇到呀！💦`,
+                type: 'weakness'
+            };
+        } else {
+            return {
+                text: `我最叻「${s}」，不過我「${w}」呀！✨`,
+                type: 'default'
+            };
+        }
+    }
+
+    function speakStrength() {
+        startWaveMotion();
+        const speech = getTraitSpeech('strength');
+        showSpeechBubble(speech.text, speech.type);
+    }
+
+    function speakWeakness() {
+        startWaveMotion();
+        const speech = getTraitSpeech('weakness');
+        showSpeechBubble(speech.text, speech.type);
+    }
+
+    function cycleTraitSpeech() {
+        const speech = getTraitSpeech(nextTraitTalkToggle);
+        showSpeechBubble(speech.text, speech.type);
+
+        if (nextTraitTalkToggle === 'both') {
+            nextTraitTalkToggle = 'strength';
+        } else if (nextTraitTalkToggle === 'strength') {
+            nextTraitTalkToggle = 'weakness';
+        } else {
+            nextTraitTalkToggle = 'both';
+        }
+    }
+
+    function startWaveMotion() {
+        if (!isWaving) {
+            isWaving = true;
+            waveStartTime = performance.now();
+            requestAnimationFrame(animateWave);
+        } else {
+            waveStartTime = performance.now();
+        }
+    }
+
+    function triggerWaveAndHi() {
+        startWaveMotion();
+        cycleTraitSpeech();
+    }
+
+    function triggerJumpAndFlip() {
+        const cannotJump = currentTraits.weakness && currentTraits.weakness.includes('唔識跳起');
+        startWaveMotion();
+
+        canvas.classList.remove('anim-flip', 'anim-jump');
+        void canvas.offsetWidth;
+
+        if (cannotJump) {
+            canvas.classList.add('anim-flip');
+            showSpeechBubble(`雖然我弱點係「${currentTraits.weakness}」，但我靠「${currentTraits.strength}」翻筋斗！🤸`, 'weakness');
+        } else {
+            if (toggleFlipNext) {
+                canvas.classList.add('anim-flip');
+            } else {
+                canvas.classList.add('anim-jump');
+            }
+            toggleFlipNext = !toggleFlipNext;
+            cycleTraitSpeech();
+        }
+    }
+
+    function triggerPetAction() {
+        triggerJumpAndFlip();
+    }
+
+    canvas.addEventListener('animationend', () => {
+        canvas.classList.remove('anim-flip', 'anim-jump');
+    });
+
+    function animateWave(now) {
+        const elapsed = now - waveStartTime;
+        const duration = 1400;
+        if (elapsed < duration) {
+            waveAngle = Math.sin(elapsed * 0.018) * 0.42 - 0.15;
+            renderGingerbread();
+            requestAnimationFrame(animateWave);
+        } else {
+            waveAngle = 0;
+            isWaving = false;
+            renderGingerbread();
+        }
+    }
+
+    /* ==========================================
+       6. TOOLBAR & GAME FLOW FUNCTIONS
+    ========================================== */
+    function selectBase(baseKey) {
+        currentBase = baseKey;
+        document.querySelectorAll('[data-base]').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-base') === baseKey);
+        });
+        renderGingerbread();
+    }
+
+    function selectIcing(colorHex, btnEl) {
+        currentIcingColor = colorHex;
+        document.querySelectorAll('[data-icing]').forEach(btn => btn.classList.remove('active'));
+        btnEl.classList.add('active');
+    }
+
+    function selectSize(sizePx, btnEl) {
+        currentBrushSize = sizePx;
+        document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+        btnEl.classList.add('active');
+    }
+
+    function undoStroke() {
+        if (strokes.length > 0) {
+            strokes.pop();
+            renderGingerbread();
+        }
+    }
+
+    function clearIcing() {
+        strokes = [];
+        renderGingerbread();
+    }
+
+    function updateStoryPrompt() {
+        const name = document.getElementById('gb-name').value.trim() || '薑餅仔';
+        const promptEl = document.getElementById('story-prompt-box');
+        if (currentTraits.strength && currentTraits.weakness) {
+            promptEl.innerHTML = `💡 <strong>故事開頭：</strong>聖誕夜，<strong>${name}</strong>想靠「${currentTraits.strength}」完成任務，但因為佢「${currentTraits.weakness}」遇上大危機！`;
+        }
+    }
+
+    function rollTraits() {
+        const s = STRENGTH_POOL[Math.floor(Math.random() * STRENGTH_POOL.length)];
+        const w = WEAKNESS_POOL[Math.floor(Math.random() * WEAKNESS_POOL.length)];
+        currentTraits = { strength: s, weakness: w };
+        document.getElementById('strength-text').textContent = s;
+        document.getElementById('weakness-text').textContent = w;
+        updateStoryPrompt();
+
+        if (mode === 'play') {
+            nextTraitTalkToggle = 'both';
+            startWaveMotion();
+            const speech = getTraitSpeech('both');
+            showSpeechBubble(speech.text, speech.type);
+        }
+    }
+
+    function addStarterSmileAndEyes() {
+        strokes = [
+            { color: '#ffffff', size: 12, points: [{ x: 142, y: 68, part: 'body' }] },
+            { color: '#ffffff', size: 12, points: [{ x: 178, y: 68, part: 'body' }] },
+            {
+                color: '#e53935',
+                size: 8,
+                points: [
+                    { x: 144, y: 90, part: 'body' },
+                    { x: 152, y: 98, part: 'body' },
+                    { x: 160, y: 100, part: 'body' },
+                    { x: 168, y: 98, part: 'body' },
+                    { x: 176, y: 90, part: 'body' }
+                ]
+            },
+            { color: '#43a047', size: 16, points: [{ x: 160, y: 155, part: 'body' }] },
+            { color: '#e53935', size: 16, points: [{ x: 160, y: 190, part: 'body' }] }
+        ];
+    }
+
+    function finishDecorating() {
+        mode = 'play';
+        document.getElementById('mode-badge').textContent = '步驟 2：改名、睇故事能力卡同埋同薑餅人玩！🎉';
+        document.getElementById('decorate-toolbar').style.display = 'none';
+        document.getElementById('decorate-actions').style.display = 'none';
+        document.getElementById('play-controls').classList.add('active');
+        document.getElementById('play-hint').style.display = 'block';
+        stageWrapper.classList.add('play-mode-bg', 'play-cursor');
+
+        if (!currentTraits.strength) {
+            rollTraits();
+        } else {
+            updateStoryPrompt();
+        }
+        nextTraitTalkToggle = 'both';
+        triggerJumpAndFlip();
+    }
+
+    function resetToDecorateMode() {
+        mode = 'decorate';
+        actorOffsetX = 0;
+        actorOffsetY = 0;
+        actor.style.transform = 'translate(0px, 0px)';
+        canvas.classList.remove('anim-flip', 'anim-jump');
+        speechBubble.classList.remove('show');
+
+        document.getElementById('mode-badge').textContent = '步驟 1：揀餅底同埋畫糖霜裝飾 🎨';
+        document.getElementById('decorate-toolbar').style.display = 'flex';
+        document.getElementById('decorate-actions').style.display = 'flex';
+        document.getElementById('play-controls').classList.remove('active');
+        document.getElementById('play-hint').style.display = 'none';
+        stageWrapper.classList.remove('play-mode-bg', 'play-cursor');
+    }
+
+    function startNewGingerbread() {
+        strokes = [];
+        currentTraits = { strength: '', weakness: '' };
+        const randomNames = ['開心薑餅仔', '聖誕小甜餅', '脆脆薑餅人', '朱古力星星', '糖霜小勇士'];
+        document.getElementById('gb-name').value = randomNames[Math.floor(Math.random() * randomNames.length)];
+        resetToDecorateMode();
+        renderGingerbread();
+    }
+
+    /* ==========================================
+       7. SHELF COLLECTION SYSTEM
+    ========================================== */
+    function saveToShelf() {
+        const prevAngle = waveAngle;
+        waveAngle = 0;
+        renderGingerbread();
+        const dataUrl = canvas.toDataURL('image/png');
+        waveAngle = prevAngle;
+        renderGingerbread();
+
+        const name = document.getElementById('gb-name').value.trim() || '無名薑餅仔';
+        const clonedStrokes = JSON.parse(JSON.stringify(strokes));
+
+        const itemData = {
+            id: Date.now(),
+            name,
+            base: currentBase,
+            strokes: clonedStrokes,
+            traits: { ...currentTraits },
+            thumbnail: dataUrl
+        };
+
+        shelfCollection.unshift(itemData);
+        renderShelf();
+
+        showSpeechBubble(`已放上收藏架！記得我「${currentTraits.weakness}」呀～🎉`, 'default');
+    }
+
+    function renderShelf() {
+        const rack = document.getElementById('shelf-rack');
+        rack.innerHTML = '';
+
+        if (shelfCollection.length === 0) {
+            rack.innerHTML = `
+                <div class="shelf-empty">
+                    暫時未有收藏～畫完放上嚟啦！🍪
+                </div>
+            `;
+            return;
+        }
+
+        shelfCollection.forEach((item) => {
+            const card = document.createElement('div');
+            card.className = 'shelf-item';
+            card.title = '撳一下叫佢出嚟玩！';
+            card.innerHTML = `
+                <img src="${item.thumbnail}" alt="${item.name}">
+                <div class="shelf-item-info">
+                    <div class="shelf-item-name">${item.name}</div>
+                    <div class="shelf-item-tag">弱點：${item.traits.weakness}</div>
+                </div>
+            `;
+            card.onclick = () => loadFromShelf(item);
+            rack.appendChild(card);
+        });
+    }
+
+    function loadFromShelf(item) {
+        currentBase = item.base;
+        selectBase(item.base);
+        strokes = JSON.parse(JSON.stringify(item.strokes));
+        currentTraits = { ...item.traits };
+
+        document.getElementById('gb-name').value = item.name;
+        document.getElementById('strength-text').textContent = item.traits.strength;
+        document.getElementById('weakness-text').textContent = item.traits.weakness;
+        updateStoryPrompt();
+
+        actorOffsetX = 0;
+        actorOffsetY = 0;
+        actor.style.transform = 'translate(0px, 0px)';
+
+        finishDecorating();
+    }
+
+    // Initialize Game on Load
+    addStarterSmileAndEyes();
+    renderGingerbread();
+</script>
+
+</body>
+</html>
