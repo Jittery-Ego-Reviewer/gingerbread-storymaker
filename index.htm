@@ -980,11 +980,11 @@
                     <div class="stats-card">
                         <div class="stats-grid">
                             <div class="stat-box stat-strength" onclick="speakStrength()" title="撳一下聽薑餅人講強項！">
-                                <strong>💪 強項（撳我識講嘢）：</strong>
+                                <strong>💪 強項：</strong>
                                 <div id="strength-text" style="font-weight:bold;">載入中...</div>
                             </div>
                             <div class="stat-box stat-weakness" onclick="speakWeakness()" title="撳一下聽薑餅人講弱點！">
-                                <strong>💦 弱點（撳我識講嘢）：</strong>
+                                <strong>👎 弱點：</strong>
                                 <div id="weakness-text" style="font-weight:bold;">載入中...</div>
                             </div>
                         </div>
@@ -1458,7 +1458,7 @@
             };
         } else if (modeType === 'weakness') {
             return {
-                text: `我嘅弱點係「${w}」呀！💦`,
+                text: `我嘅弱點係「${w}」呀！👎`,
                 type: 'weakness'
             };
         } else {
@@ -1481,7 +1481,7 @@
             canvas.classList.remove('anim-flip', 'anim-jump', 'anim-no-jump');
             void canvas.offsetWidth;
             canvas.classList.add('anim-no-jump');
-            showSpeechBubble(`哎呀～我嘅弱點係「${currentTraits.weakness}」，所以跳唔起又翻唔到筋斗呀！💦`, 'weakness');
+            showSpeechBubble(`哎呀～我嘅弱點係「${currentTraits.weakness}」，所以跳唔起又翻唔到筋斗呀！👎`, 'weakness');
             return;
         }
         const speech = getTraitSpeech('weakness');
@@ -1524,7 +1524,7 @@
         // If weakness is 唔識跳起, the gingerbread man CANNOT jump or flip!
         if (hasCannotJumpWeakness()) {
             canvas.classList.add('anim-no-jump');
-            showSpeechBubble(`哎呀～我「${currentTraits.weakness}」，跳唔起又翻唔到筋斗呀！💦`, 'weakness');
+            showSpeechBubble(`哎呀～我「${currentTraits.weakness}」，跳唔起又翻唔到筋斗呀！👎`, 'weakness');
             return;
         }
 
@@ -1548,7 +1548,7 @@
                 speakStrength();
                 nextTraitTalkToggle = 'weakness';
             } else {
-                showSpeechBubble(`哎呀～我「${currentTraits.weakness}」，只可以揮手唔識跳呀！💦`, 'weakness');
+                showSpeechBubble(`哎呀～我「${currentTraits.weakness}」，只可以揮手唔識跳呀！👎`, 'weakness');
                 nextTraitTalkToggle = 'strength';
             }
         } else {
@@ -1633,7 +1633,7 @@
                 canvas.classList.remove('anim-flip', 'anim-jump', 'anim-no-jump');
                 void canvas.offsetWidth;
                 canvas.classList.add('anim-no-jump');
-                showSpeechBubble(`我最叻「${s}」，但弱點係「${w}」跳唔起呀！💦`, 'weakness');
+                showSpeechBubble(`我最叻「${s}」，但弱點係「${w}」跳唔起呀！👎`, 'weakness');
             } else {
                 const speech = getTraitSpeech('both');
                 showSpeechBubble(speech.text, speech.type);
@@ -1913,7 +1913,7 @@
         cCtx.fillStyle = '#ffffff';
         cCtx.font = 'bold 17px "PingFang HK", "Microsoft JhengHei", sans-serif';
         cCtx.textAlign = 'center';
-        cCtx.fillText('💦 弱點 (傷害×2)', 143, 667);
+        cCtx.fillText('👎 弱點 (傷害×2)', 143, 667);
 
         cCtx.fillStyle = '#b71c1c';
         cCtx.font = 'bold 22px "PingFang HK", "Microsoft JhengHei", sans-serif';
