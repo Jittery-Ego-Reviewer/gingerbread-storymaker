@@ -67,7 +67,7 @@
             z-index: 2;
             flex-shrink: 0;
             text-align: center;
-            padding: 5px 10px;
+            padding: 4px 10px;
             background: repeating-linear-gradient(
                 45deg,
                 #c62828,
@@ -87,7 +87,7 @@
             align-items: center;
             gap: 10px;
             background: var(--cream-bg);
-            padding: 4px 18px;
+            padding: 3px 16px;
             border-radius: 40px;
             border: 3px solid var(--festive-gold);
             box-shadow: 0 2px 6px rgba(0,0,0,0.2);
@@ -95,18 +95,18 @@
 
         .header-banner h1 {
             margin: 0;
-            font-size: clamp(1rem, 2.2vw, 1.35rem);
+            font-size: clamp(0.92rem, 2vw, 1.3rem);
             color: var(--festive-red);
         }
 
         .header-banner p {
             margin: 0;
-            font-size: clamp(0.75rem, 1.4vw, 0.9rem);
+            font-size: clamp(0.72rem, 1.3vw, 0.88rem);
             color: var(--festive-green);
             font-weight: bold;
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 650px), (max-height: 540px) {
             .header-banner p {
                 display: none;
             }
@@ -121,29 +121,29 @@
             width: 100%;
             max-width: 1200px;
             margin: 0 auto;
-            padding: 8px 10px;
+            padding: 6px 10px;
             display: grid;
-            grid-template-columns: 1fr 270px;
-            gap: 10px;
+            grid-template-columns: 1fr 250px;
+            gap: 8px;
         }
 
         /* Portrait Tablet & Phone Layout: Main Workshop on Top, Compact Shelf Dock at Bottom */
-        @media (max-width: 820px) {
+        @media (max-width: 820px) and (orientation: portrait) {
             .app-container {
                 grid-template-columns: 1fr;
                 grid-template-rows: 1fr auto;
                 gap: 6px;
-                padding: 6px 8px;
+                padding: 5px 8px;
             }
         }
 
         /* Card Panels */
         .panel {
             background: var(--cream-bg);
-            border-radius: 18px;
-            border: 4px solid var(--festive-gold);
+            border-radius: 16px;
+            border: 3px solid var(--festive-gold);
             box-shadow: 0 6px 18px rgba(0,0,0,0.3);
-            padding: 8px 12px;
+            padding: 6px 10px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -155,15 +155,44 @@
             justify-content: space-between;
         }
 
+        /* Workshop Split Wrapper (Allows side-by-side stage + controls in Phone Landscape) */
+        .workshop-body {
+            width: 100%;
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 5px;
+        }
+
+        .stage-column {
+            width: 100%;
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .controls-column {
+            width: 100%;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
         /* Mode Indicator */
         .step-badge {
             flex-shrink: 0;
             background: var(--festive-green);
             color: white;
-            padding: 3px 14px;
-            border-radius: 16px;
+            padding: 2px 12px;
+            border-radius: 14px;
             font-weight: bold;
-            font-size: clamp(0.78rem, 1.5vw, 0.92rem);
+            font-size: clamp(0.72rem, 1.4vw, 0.88rem);
             margin-bottom: 4px;
         }
 
@@ -172,13 +201,13 @@
             flex-shrink: 0;
             width: 100%;
             background: #fff;
-            border-radius: 12px;
-            padding: 6px 8px;
-            margin-bottom: 6px;
+            border-radius: 10px;
+            padding: 5px 8px;
+            margin-bottom: 4px;
             border: 2px dashed #d7ccc8;
             display: flex;
             flex-wrap: wrap;
-            gap: 6px 12px;
+            gap: 4px 10px;
             justify-content: center;
             align-items: center;
         }
@@ -192,7 +221,7 @@
 
         .tool-label {
             font-weight: bold;
-            font-size: 0.8rem;
+            font-size: 0.76rem;
             color: #5d4037;
             white-space: nowrap;
         }
@@ -201,14 +230,14 @@
         .swatch-btn {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
-            padding: 4px 8px;
-            border-radius: 20px;
+            gap: 3px;
+            padding: 3px 7px;
+            border-radius: 18px;
             border: 2px solid transparent;
             background: #f5f5f5;
             cursor: pointer;
             font-weight: bold;
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             white-space: nowrap;
             transition: transform 0.1s, border-color 0.1s;
         }
@@ -220,8 +249,8 @@
         }
 
         .color-dot {
-            width: 15px;
-            height: 15px;
+            width: 13px;
+            height: 13px;
             border-radius: 50%;
             border: 1.5px solid rgba(0,0,0,0.25);
             display: inline-block;
@@ -229,8 +258,8 @@
         }
 
         .size-btn {
-            width: 28px;
-            height: 28px;
+            width: 26px;
+            height: 26px;
             border-radius: 50%;
             border: 2px solid #bcaaa4;
             background: white;
@@ -251,9 +280,9 @@
             position: relative;
             width: 100%;
             flex: 1;
-            min-height: 150px;
+            min-height: 0;
             background: radial-gradient(circle, #ffffff 0%, #f3e5ab 100%);
-            border-radius: 16px;
+            border-radius: 14px;
             border: 3px solid #d7ccc8;
             box-shadow: inset 0 3px 10px rgba(0,0,0,0.08);
             overflow: hidden;
@@ -271,7 +300,8 @@
         #gingerbread-actor {
             position: relative;
             height: 92%;
-            max-height: 360px;
+            max-height: 350px;
+            max-width: 95%;
             aspect-ratio: 320 / 380;
             touch-action: none;
             display: flex;
@@ -291,19 +321,28 @@
         @keyframes jumpAndFlipAnim {
             0%   { transform: translateY(0) rotate(0deg) scale(1); }
             15%  { transform: translateY(8px) rotate(0deg) scale(1.06, 0.92); }
-            45%  { transform: translateY(-65px) rotate(180deg) scale(1.04); }
-            75%  { transform: translateY(-30px) rotate(360deg) scale(1); }
+            45%  { transform: translateY(-55px) rotate(180deg) scale(1.04); }
+            75%  { transform: translateY(-25px) rotate(360deg) scale(1); }
             90%  { transform: translateY(4px) rotate(360deg) scale(1.04, 0.95); }
             100% { transform: translateY(0) rotate(360deg) scale(1); }
         }
 
         @keyframes doubleJumpAnim {
             0%   { transform: translateY(0) scale(1); }
-            20%  { transform: translateY(-55px) scale(1.05) rotate(-8deg); }
+            20%  { transform: translateY(-48px) scale(1.05) rotate(-8deg); }
             40%  { transform: translateY(0) scale(1.06, 0.92) rotate(0deg); }
-            65%  { transform: translateY(-70px) scale(1.06) rotate(12deg); }
+            65%  { transform: translateY(-60px) scale(1.06) rotate(12deg); }
             85%  { transform: translateY(4px) scale(1.04, 0.95) rotate(0deg); }
             100% { transform: translateY(0) scale(1) rotate(0deg); }
+        }
+
+        /* Grounded Wiggle Animation when Weakness is 唔識跳起 (Feet stay on ground) */
+        @keyframes groundedStrainAnim {
+            0%   { transform: translateY(0) scale(1, 1); }
+            25%  { transform: translateY(6px) scale(1.08, 0.9) rotate(-4deg); }
+            50%  { transform: translateY(4px) scale(1.05, 0.93) rotate(4deg); }
+            75%  { transform: translateY(6px) scale(1.08, 0.9) rotate(-3deg); }
+            100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
         }
 
         #gb-canvas.anim-flip {
@@ -314,6 +353,10 @@
             animation: doubleJumpAnim 0.75s ease-in-out;
         }
 
+        #gb-canvas.anim-no-jump {
+            animation: groundedStrainAnim 0.55s ease-in-out;
+        }
+
         .play-cursor #gb-canvas {
             cursor: grab;
         }
@@ -322,49 +365,50 @@
             cursor: grabbing;
         }
 
-        /* Speech Bubble (Supports Matching Strength & Weakness Text) */
+        /* Compact Top-Docked Speech Bubble (Does NOT block the Gingerbread Man) */
         .speech-bubble {
             position: absolute;
-            top: 4px;
+            top: 6px;
             left: 50%;
             transform: translateX(-50%) scale(0);
-            background: #ffffff;
+            transform-origin: top center;
+            background: rgba(255, 255, 255, 0.92);
             color: var(--festive-red);
-            border: 3px solid var(--festive-red);
-            padding: 6px 14px;
-            border-radius: 18px;
+            border: 2px solid var(--festive-red);
+            padding: 3px 10px;
+            border-radius: 12px;
             font-weight: bold;
-            font-size: clamp(0.78rem, 1.5vw, 0.92rem);
-            line-height: 1.3;
-            max-width: min(310px, 86vw);
+            font-size: clamp(0.68rem, 1.2vw, 0.8rem);
+            line-height: 1.2;
+            max-width: 92%;
             width: max-content;
             white-space: normal;
             text-align: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
             pointer-events: none;
-            transition: transform 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.2s, color 0.2s;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.2s, color 0.2s;
             z-index: 10;
         }
 
         .speech-bubble.bubble-strength {
             border-color: var(--festive-green);
             color: #1b5e20;
-            background: #f1f8e9;
+            background: rgba(241, 248, 233, 0.92);
         }
 
         .speech-bubble.bubble-weakness {
             border-color: var(--festive-red);
             color: #b71c1c;
-            background: #ffebee;
+            background: rgba(255, 235, 238, 0.92);
         }
 
         .speech-bubble::after {
             content: '';
             position: absolute;
-            bottom: -9px;
+            bottom: -6px;
             left: 50%;
             transform: translateX(-50%);
-            border-width: 9px 9px 0;
+            border-width: 6px 6px 0;
             border-style: solid;
             border-color: currentColor transparent;
             display: block;
@@ -378,26 +422,26 @@
         /* Action Buttons */
         .action-bar {
             flex-shrink: 0;
-            margin-top: 6px;
+            margin-top: 4px;
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
+            gap: 5px;
             justify-content: center;
             width: 100%;
         }
 
         .btn {
-            padding: 6px 13px;
-            border-radius: 22px;
+            padding: 5px 10px;
+            border-radius: 20px;
             border: none;
-            font-size: clamp(0.78rem, 1.5vw, 0.92rem);
+            font-size: clamp(0.72rem, 1.3vw, 0.84rem);
             font-weight: bold;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 4px;
-            box-shadow: 0 3px 0 rgba(0,0,0,0.2);
-            transition: transform 0.1s;
+            box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+            transition: transform 0.1s, opacity 0.2s;
             font-family: inherit;
             white-space: nowrap;
         }
@@ -407,10 +451,16 @@
             box-shadow: 0 1px 0 rgba(0,0,0,0.2);
         }
 
+        .btn.btn-disabled-look {
+            background: #9e9e9e;
+            color: #f5f5f5;
+        }
+
         .btn-green { background: var(--festive-green); color: white; }
         .btn-red { background: var(--festive-red); color: white; }
         .btn-gold { background: #ff8f00; color: white; }
         .btn-purple { background: #7b1fa2; color: white; }
+        .btn-blue { background: #0277bd; color: white; }
         .btn-outline { background: white; color: #5d4037; border: 2px solid #bcaaa4; }
 
         /* Play Mode Info Card (Compact for No-Scroll) */
@@ -418,10 +468,10 @@
             display: none;
             flex-shrink: 0;
             width: 100%;
-            margin-top: 6px;
+            margin-top: 4px;
             background: #fff;
-            border-radius: 14px;
-            padding: 8px 10px;
+            border-radius: 12px;
+            padding: 6px 8px;
             border: 2px solid var(--festive-gold);
         }
 
@@ -435,46 +485,48 @@
             justify-content: space-between;
             gap: 6px;
             flex-wrap: wrap;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
         .name-group {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 4px;
         }
 
         .name-input {
-            padding: 4px 10px;
-            font-size: 0.9rem;
-            border-radius: 18px;
+            padding: 3px 8px;
+            font-size: 0.82rem;
+            border-radius: 14px;
             border: 2px solid #ffb74d;
             outline: none;
-            width: 140px;
+            width: 125px;
             text-align: center;
             font-weight: bold;
             color: #3e2723;
+            user-select: text;
+            -webkit-user-select: text;
         }
 
         .stats-card {
             background: #fff8e1;
-            border-radius: 10px;
-            padding: 6px 10px;
+            border-radius: 8px;
+            padding: 4px 6px;
             border: 1.5px dashed #ffb300;
         }
 
         .stats-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 6px;
+            gap: 5px;
             text-align: left;
         }
 
         .stat-box {
-            padding: 4px 8px;
-            border-radius: 8px;
-            font-size: clamp(0.74rem, 1.3vw, 0.85rem);
-            line-height: 1.25;
+            padding: 3px 6px;
+            border-radius: 6px;
+            font-size: clamp(0.68rem, 1.2vw, 0.8rem);
+            line-height: 1.2;
             cursor: pointer;
             transition: transform 0.1s;
         }
@@ -485,25 +537,25 @@
 
         .stat-strength {
             background: #e8f5e9;
-            border-left: 4px solid #2e7d32;
+            border-left: 3px solid #2e7d32;
             color: #1b5e20;
         }
 
         .stat-weakness {
             background: #ffebee;
-            border-left: 4px solid #c62828;
+            border-left: 3px solid #c62828;
             color: #b71c1c;
         }
 
         .story-prompt-box {
-            margin-top: 5px;
+            margin-top: 4px;
             background: #fff3e0;
             border: 1.5px solid #ffb74d;
-            border-radius: 8px;
-            padding: 4px 8px;
-            font-size: clamp(0.72rem, 1.25vw, 0.82rem);
+            border-radius: 6px;
+            padding: 3px 6px;
+            font-size: clamp(0.66rem, 1.15vw, 0.78rem);
             color: #e65100;
-            line-height: 1.25;
+            line-height: 1.2;
             text-align: left;
         }
 
@@ -511,9 +563,9 @@
             flex-shrink: 0;
             background: #e3f2fd;
             color: #0d47a1;
-            padding: 3px 12px;
-            border-radius: 14px;
-            font-size: clamp(0.72rem, 1.3vw, 0.82rem);
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: clamp(0.68rem, 1.2vw, 0.78rem);
             font-weight: bold;
             margin-bottom: 4px;
             text-align: center;
@@ -522,7 +574,7 @@
         /* Wooden Collection Shelf */
         .shelf-panel {
             background: #4e342e;
-            border: 4px solid #3e2723;
+            border: 3px solid #3e2723;
             color: #fff8e7;
             justify-content: flex-start;
         }
@@ -532,20 +584,20 @@
             display: flex;
             align-items: baseline;
             justify-content: space-between;
-            gap: 6px;
+            gap: 4px;
             margin-bottom: 4px;
             flex-shrink: 0;
         }
 
         .shelf-title {
-            font-size: clamp(0.9rem, 1.6vw, 1.1rem);
+            font-size: clamp(0.82rem, 1.5vw, 1.02rem);
             color: var(--festive-gold);
             margin: 0;
             white-space: nowrap;
         }
 
         .shelf-subtitle {
-            font-size: 0.72rem;
+            font-size: 0.68rem;
             color: #d7ccc8;
             margin: 0;
             white-space: nowrap;
@@ -558,30 +610,30 @@
             flex: 1;
             min-height: 0;
             background: #3e2723;
-            border-radius: 12px;
-            padding: 8px;
+            border-radius: 10px;
+            padding: 6px;
             box-shadow: inset 0 4px 12px rgba(0,0,0,0.6);
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
+            gap: 6px;
             align-content: start;
             overflow-y: auto;
         }
 
         /* Horizontal compact shelf strip on portrait phones/tablets */
-        @media (max-width: 820px) {
+        @media (max-width: 820px) and (orientation: portrait) {
             .shelf-panel {
-                padding: 6px 10px;
+                padding: 5px 8px;
             }
             .shelf-rack {
                 display: flex;
                 flex-direction: row;
                 overflow-x: auto;
                 overflow-y: hidden;
-                height: 86px;
+                height: 74px;
                 flex: none;
-                padding: 6px;
-                gap: 8px;
+                padding: 4px;
+                gap: 6px;
                 align-items: center;
             }
         }
@@ -590,30 +642,30 @@
             grid-column: 1 / -1;
             width: 100%;
             text-align: center;
-            padding: 12px 8px;
+            padding: 10px 6px;
             color: #a1887f;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
         }
 
         .shelf-item {
             background: linear-gradient(180deg, #6d4c41 0%, #5d4037 85%, #8d6e63 85%, #4e342e 100%);
-            border-radius: 10px;
-            padding: 6px;
+            border-radius: 8px;
+            padding: 5px;
             text-align: center;
             cursor: pointer;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.35);
+            box-shadow: 0 3px 6px rgba(0,0,0,0.35);
             border: 2px solid #8d6e63;
             transition: transform 0.12s, border-color 0.12s;
             flex-shrink: 0;
         }
 
-        @media (max-width: 820px) {
+        @media (max-width: 820px) and (orientation: portrait) {
             .shelf-item {
                 display: flex;
                 align-items: center;
-                gap: 6px;
-                padding: 4px 8px;
-                height: 70px;
+                gap: 5px;
+                padding: 3px 6px;
+                height: 62px;
                 text-align: left;
             }
         }
@@ -623,27 +675,27 @@
         }
 
         .shelf-item img {
-            width: 64px;
-            height: 74px;
+            width: 56px;
+            height: 66px;
             object-fit: contain;
             filter: drop-shadow(0 3px 3px rgba(0,0,0,0.35));
         }
 
-        @media (max-width: 820px) {
+        @media (max-width: 820px) and (orientation: portrait) {
             .shelf-item img {
-                width: 46px;
-                height: 56px;
+                width: 40px;
+                height: 48px;
             }
         }
 
         .shelf-item-info {
             min-width: 0;
-            max-width: 110px;
+            max-width: 105px;
         }
 
         .shelf-item-name {
             font-weight: bold;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             color: #fff8e7;
             white-space: nowrap;
             overflow: hidden;
@@ -653,15 +705,177 @@
         .shelf-item-tag {
             display: inline-block;
             margin-top: 2px;
-            font-size: 0.68rem;
+            font-size: 0.64rem;
             background: rgba(0,0,0,0.35);
             color: #ffe082;
-            padding: 2px 6px;
-            border-radius: 8px;
+            padding: 1px 5px;
+            border-radius: 6px;
             max-width: 100%;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+        }
+
+        /* ==============================================================
+           PHONE LANDSCAPE MODE FIX (Short height viewports <= 540px)
+           Splits Stage (Left) and Controls (Right) so the Gingerbread
+           Decorating Stage NEVER disappears!
+        ============================================================== */
+        @media (max-height: 540px) and (orientation: landscape) {
+            header {
+                padding: 2px 8px;
+            }
+            .header-banner {
+                padding: 1px 12px;
+                border-width: 2px;
+            }
+            .header-banner h1 {
+                font-size: 0.85rem;
+            }
+            .app-container {
+                grid-template-columns: 1fr 145px;
+                grid-template-rows: 1fr;
+                padding: 4px 6px;
+                gap: 6px;
+            }
+            .panel {
+                padding: 4px 6px;
+                border-radius: 12px;
+            }
+            .step-badge, .hint-banner {
+                display: none !important;
+            }
+            .workshop-body {
+                flex-direction: row;
+                align-items: stretch;
+                gap: 6px;
+            }
+            .stage-column {
+                flex: 1.15;
+                height: 100%;
+                min-width: 150px;
+            }
+            .controls-column {
+                flex: 1;
+                height: 100%;
+                justify-content: center;
+                overflow-y: auto;
+            }
+            .stage-wrapper {
+                height: 100%;
+                width: 100%;
+            }
+            #gingerbread-actor {
+                height: 94%;
+                width: auto;
+            }
+            .toolbar {
+                padding: 4px 6px;
+                gap: 4px 6px;
+                margin-bottom: 4px;
+            }
+            .play-controls {
+                margin-top: 0;
+                padding: 4px 6px;
+            }
+            .story-prompt-box {
+                font-size: 0.64rem;
+                padding: 2px 5px;
+            }
+            .btn {
+                padding: 3px 7px;
+                font-size: 0.68rem;
+            }
+            .shelf-rack {
+                grid-template-columns: 1fr;
+                padding: 4px;
+                gap: 4px;
+            }
+            .shelf-subtitle {
+                display: none;
+            }
+            .shelf-item {
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                padding: 3px 5px;
+                text-align: left;
+            }
+            .shelf-item img {
+                width: 34px;
+                height: 40px;
+            }
+        }
+
+        /* Pokémon-Style Card Export Modal */
+        .card-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            backdrop-filter: blur(4px);
+        }
+
+        .card-modal-overlay.show {
+            display: flex;
+        }
+
+        .card-modal-box {
+            background: var(--cream-bg);
+            border: 3px solid var(--festive-gold);
+            border-radius: 18px;
+            padding: 10px 14px;
+            max-width: 420px;
+            width: 100%;
+            max-height: 96dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+        }
+
+        .card-modal-title {
+            margin: 0;
+            font-size: 0.98rem;
+            color: var(--festive-red);
+            text-align: center;
+        }
+
+        .card-preview-img {
+            max-height: 60dvh;
+            max-width: 100%;
+            width: auto;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+            user-select: auto;
+            -webkit-user-select: auto;
+            -webkit-touch-callout: default;
+        }
+
+        .card-modal-tip {
+            margin: 0;
+            font-size: 0.72rem;
+            color: #5d4037;
+            font-weight: bold;
+            text-align: center;
+            background: #fff3e0;
+            padding: 3px 10px;
+            border-radius: 10px;
+            border: 1px dashed #ffb74d;
+        }
+
+        .card-modal-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
         }
     </style>
 </head>
@@ -673,7 +887,7 @@
 <header>
     <div class="header-banner">
         <h1>🎄 聖誕薑餅人工作坊 🍪</h1>
-        <p>設計專屬你嘅薑餅人，同佢一齊玩同埋創作出發冒險故事啦！</p>
+        <p>設計專屬你嘅薑餅人，同佢一齊玩同埋匯出專屬故事閃卡啦！</p>
     </div>
 </header>
 
@@ -682,102 +896,111 @@
     <section class="panel main-panel">
         <div class="step-badge" id="mode-badge">步驟 1：揀餅底同埋畫糖霜裝飾 🎨</div>
 
-        <!-- Decorating Toolbar -->
-        <div class="toolbar" id="decorate-toolbar">
-            <!-- Base Color Picker -->
-            <div class="tool-group">
-                <span class="tool-label">🍪 餅底：</span>
-                <button class="swatch-btn" data-base="pale" onclick="selectBase('pale')">
-                    <span class="color-dot" style="background: #eab676;"></span>淺色
-                </button>
-                <button class="swatch-btn active" data-base="golden" onclick="selectBase('golden')">
-                    <span class="color-dot" style="background: #c67d3b;"></span>金黃
-                </button>
-                <button class="swatch-btn" data-base="dark" onclick="selectBase('dark')">
-                    <span class="color-dot" style="background: #5c3a21;"></span>朱古力
-                </button>
-            </div>
-
-            <!-- Icing Color Picker -->
-            <div class="tool-group">
-                <span class="tool-label">🖍️ 糖霜：</span>
-                <button class="swatch-btn active" data-icing="#ffffff" onclick="selectIcing('#ffffff', this)">
-                    <span class="color-dot" style="background: #ffffff;"></span>白
-                </button>
-                <button class="swatch-btn" data-icing="#e53935" onclick="selectIcing('#e53935', this)">
-                    <span class="color-dot" style="background: #e53935;"></span>紅
-                </button>
-                <button class="swatch-btn" data-icing="#43a047" onclick="selectIcing('#43a047', this)">
-                    <span class="color-dot" style="background: #43a047;"></span>綠
-                </button>
-            </div>
-
-            <!-- Brush Size -->
-            <div class="tool-group">
-                <span class="tool-label">粗幼：</span>
-                <button class="size-btn" onclick="selectSize(6, this)" title="幼線">
-                    <span style="width:5px;height:5px;background:#5d4037;border-radius:50%;display:block;"></span>
-                </button>
-                <button class="size-btn active" onclick="selectSize(12, this)" title="中線">
-                    <span style="width:10px;height:10px;background:#5d4037;border-radius:50%;display:block;"></span>
-                </button>
-                <button class="size-btn" onclick="selectSize(20, this)" title="粗糖霜">
-                    <span style="width:15px;height:15px;background:#5d4037;border-radius:50%;display:block;"></span>
-                </button>
-            </div>
-        </div>
-
         <!-- Hint Banner in Play Mode -->
         <div class="hint-banner" id="play-hint" style="display: none;">
             👋 摸下薑餅人或撳下面能力卡，佢會講出自己嘅強項同弱點！亦可以拖曳帶佢行～
         </div>
 
-        <!-- Stage Area -->
-        <div class="stage-wrapper" id="stage-wrapper">
-            <div id="gingerbread-actor">
-                <div class="speech-bubble" id="speech-bubble">哈囉！聖誕快樂！🎄</div>
-                <canvas id="gb-canvas" width="320" height="380"></canvas>
-            </div>
-        </div>
-
-        <!-- Decorate Mode Buttons -->
-        <div class="action-bar" id="decorate-actions">
-            <button class="btn btn-outline" onclick="undoStroke()">↩️ 復原上一筆</button>
-            <button class="btn btn-outline" onclick="clearIcing()">🧹 清除糖霜</button>
-            <button class="btn btn-green" onclick="finishDecorating()">✨ 完成裝飾！</button>
-        </div>
-
-        <!-- Play & Name Mode Controls -->
-        <div class="play-controls" id="play-controls">
-            <div class="top-play-row">
-                <div class="name-group">
-                    <label for="gb-name" style="font-weight:bold;font-size:0.85rem;">🏷️ 名字：</label>
-                    <input type="text" id="gb-name" class="name-input" placeholder="薑餅人名字" maxlength="12" value="快樂薑餅仔" oninput="updateStoryPrompt()">
-                </div>
-                <button class="btn btn-outline" style="padding:4px 10px;font-size:0.78rem;" onclick="rollTraits()">🎲 重新抽強項與弱點</button>
-            </div>
-
-            <div class="stats-card">
-                <div class="stats-grid">
-                    <div class="stat-box stat-strength" onclick="speakStrength()" title="撳一下聽薑餅人講強項！">
-                        <strong>💪 強項（撳我識講嘢）：</strong>
-                        <div id="strength-text" style="font-weight:bold;">載入中...</div>
-                    </div>
-                    <div class="stat-box stat-weakness" onclick="speakWeakness()" title="撳一下聽薑餅人講弱點！">
-                        <strong>💦 弱點（撳我識講嘢）：</strong>
-                        <div id="weakness-text" style="font-weight:bold;">載入中...</div>
+        <div class="workshop-body">
+            <!-- Stage Area Column -->
+            <div class="stage-column">
+                <div class="stage-wrapper" id="stage-wrapper">
+                    <!-- Compact Top Speech Bubble inside Stage Wrapper so it never blocks the Gingerbread Man -->
+                    <div class="speech-bubble" id="speech-bubble">哈囉！聖誕快樂！🎄</div>
+                    <div id="gingerbread-actor">
+                        <canvas id="gb-canvas" width="320" height="380"></canvas>
                     </div>
                 </div>
-                <div class="story-prompt-box" id="story-prompt-box">
-                    💡 <strong>故事小靈感：</strong>載入中...
-                </div>
             </div>
 
-            <div class="action-bar">
-                <button class="btn btn-gold" onclick="triggerWaveAndHi()">👋 揮手傾偈</button>
-                <button class="btn btn-purple" onclick="triggerJumpAndFlip()">🤸 跳起翻筋斗</button>
-                <button class="btn btn-red" onclick="saveToShelf()">📥 放上收藏架</button>
-                <button class="btn btn-green" onclick="startNewGingerbread()">➕ 整新薑餅人</button>
+            <!-- Controls & Tools Column -->
+            <div class="controls-column">
+                <!-- Decorating Toolbar -->
+                <div class="toolbar" id="decorate-toolbar">
+                    <!-- Base Color Picker -->
+                    <div class="tool-group">
+                        <span class="tool-label">🍪 餅底：</span>
+                        <button class="swatch-btn" data-base="pale" onclick="selectBase('pale')">
+                            <span class="color-dot" style="background: #eab676;"></span>淺色
+                        </button>
+                        <button class="swatch-btn active" data-base="golden" onclick="selectBase('golden')">
+                            <span class="color-dot" style="background: #c67d3b;"></span>金黃
+                        </button>
+                        <button class="swatch-btn" data-base="dark" onclick="selectBase('dark')">
+                            <span class="color-dot" style="background: #5c3a21;"></span>朱古力
+                        </button>
+                    </div>
+
+                    <!-- Icing Color Picker -->
+                    <div class="tool-group">
+                        <span class="tool-label">🖍️ 糖霜：</span>
+                        <button class="swatch-btn active" data-icing="#ffffff" onclick="selectIcing('#ffffff', this)">
+                            <span class="color-dot" style="background: #ffffff;"></span>白
+                        </button>
+                        <button class="swatch-btn" data-icing="#e53935" onclick="selectIcing('#e53935', this)">
+                            <span class="color-dot" style="background: #e53935;"></span>紅
+                        </button>
+                        <button class="swatch-btn" data-icing="#43a047" onclick="selectIcing('#43a047', this)">
+                            <span class="color-dot" style="background: #43a047;"></span>綠
+                        </button>
+                    </div>
+
+                    <!-- Brush Size -->
+                    <div class="tool-group">
+                        <span class="tool-label">粗幼：</span>
+                        <button class="size-btn" onclick="selectSize(6, this)" title="幼線">
+                            <span style="width:5px;height:5px;background:#5d4037;border-radius:50%;display:block;"></span>
+                        </button>
+                        <button class="size-btn active" onclick="selectSize(12, this)" title="中線">
+                            <span style="width:10px;height:10px;background:#5d4037;border-radius:50%;display:block;"></span>
+                        </button>
+                        <button class="size-btn" onclick="selectSize(20, this)" title="粗糖霜">
+                            <span style="width:15px;height:15px;background:#5d4037;border-radius:50%;display:block;"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Decorate Mode Buttons -->
+                <div class="action-bar" id="decorate-actions">
+                    <button class="btn btn-outline" onclick="undoStroke()">↩️ 復原上一筆</button>
+                    <button class="btn btn-outline" onclick="clearIcing()">🧹 清除糖霜</button>
+                    <button class="btn btn-green" onclick="finishDecorating()">✨ 完成裝飾！</button>
+                </div>
+
+                <!-- Play & Name Mode Controls -->
+                <div class="play-controls" id="play-controls">
+                    <div class="top-play-row">
+                        <div class="name-group">
+                            <label for="gb-name" style="font-weight:bold;font-size:0.8rem;">🏷️ 名字：</label>
+                            <input type="text" id="gb-name" class="name-input" placeholder="薑餅人名字" maxlength="12" value="快樂薑餅仔" oninput="updateStoryPrompt()">
+                        </div>
+                        <button class="btn btn-outline" style="padding:3px 8px;font-size:0.72rem;" onclick="rollTraits()">🎲 重新抽強項與弱點</button>
+                    </div>
+
+                    <div class="stats-card">
+                        <div class="stats-grid">
+                            <div class="stat-box stat-strength" onclick="speakStrength()" title="撳一下聽薑餅人講強項！">
+                                <strong>💪 強項（撳我識講嘢）：</strong>
+                                <div id="strength-text" style="font-weight:bold;">載入中...</div>
+                            </div>
+                            <div class="stat-box stat-weakness" onclick="speakWeakness()" title="撳一下聽薑餅人講弱點！">
+                                <strong>💦 弱點（撳我識講嘢）：</strong>
+                                <div id="weakness-text" style="font-weight:bold;">載入中...</div>
+                            </div>
+                        </div>
+                        <div class="story-prompt-box" id="story-prompt-box">
+                            💡 <strong>故事小靈感：</strong>載入中...
+                        </div>
+                    </div>
+
+                    <div class="action-bar">
+                        <button class="btn btn-gold" onclick="triggerWaveAndHi()">👋 揮手傾偈</button>
+                        <button class="btn btn-purple" id="jump-flip-btn" onclick="triggerJumpAndFlip()">🤸 跳起翻筋斗</button>
+                        <button class="btn btn-blue" onclick="exportPokemonCard()">🃏 匯出閃卡</button>
+                        <button class="btn btn-red" onclick="saveToShelf()">📥 放上收藏架</button>
+                        <button class="btn btn-green" onclick="startNewGingerbread()">➕ 整新薑餅人</button>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -786,7 +1009,7 @@
     <aside class="panel shelf-panel">
         <div class="shelf-header">
             <h2 class="shelf-title">🪵 薑餅人收藏架</h2>
-            <p class="shelf-subtitle">撳一下叫佢出嚟玩（重整網頁清空）</p>
+            <p class="shelf-subtitle">撳一下叫佢出嚟玩</p>
         </div>
         <div class="shelf-rack" id="shelf-rack">
             <div class="shelf-empty" id="shelf-empty">
@@ -796,13 +1019,27 @@
     </aside>
 </main>
 
+<!-- Pokémon-Style Trading Card Export Modal -->
+<div class="card-modal-overlay" id="card-modal" onclick="handleModalBackdropClick(event)">
+    <div class="card-modal-box">
+        <h3 class="card-modal-title">✨ 專屬薑餅人故事閃卡 ✨</h3>
+        <img id="card-preview-img" class="card-preview-img" alt="薑餅人閃卡 PNG">
+        <p class="card-modal-tip">📱 平板或手機可以<strong>長按張卡揀「儲存圖片」</strong>放入相簿，或者撳下面按鈕下載！</p>
+        <div class="card-modal-actions">
+            <button class="btn btn-blue" onclick="downloadCardPng()">💾 下載 PNG 閃卡</button>
+            <button class="btn btn-green" id="share-card-btn" style="display:none;" onclick="shareCardPng()">📤 分享 / 存入相簿</button>
+            <button class="btn btn-outline" onclick="closeCardModal()">✖ 關閉</button>
+        </div>
+    </div>
+</div>
+
 <script>
     /* ==========================================
        1. FESTIVE SNOWFLAKES GENERATOR
     ========================================== */
     const snowContainer = document.getElementById('snow-container');
     const snowSymbols = ['❄', '❅', '❆', '•'];
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < 18; i++) {
         const flake = document.createElement('div');
         flake.className = 'snowflake';
         flake.textContent = snowSymbols[Math.floor(Math.random() * snowSymbols.length)];
@@ -817,9 +1054,36 @@
        2. GAME STATE & 15 STORY-PROMPTING TRAITS (NO BRACKETS)
     ========================================== */
     const BASE_COLORS = {
-        pale:   { fill: '#eab676', border: '#c68b45', label: '原味淺色' },
-        golden: { fill: '#c67d3b', border: '#8f5219', label: '經典金黃' },
-        dark:   { fill: '#5c3a21', border: '#38200f', label: '濃郁朱古力' }
+        pale:   {
+            fill: '#eab676',
+            border: '#c68b45',
+            label: '原味淺色系',
+            cardBg1: '#fff8e1',
+            cardBg2: '#ffe082',
+            cardAccent: '#f57f17',
+            badgeIcon: '🍪',
+            hp: '80'
+        },
+        golden: {
+            fill: '#c67d3b',
+            border: '#8f5219',
+            label: '經典金黃系',
+            cardBg1: '#fff3e0',
+            cardBg2: '#ffb74d',
+            cardAccent: '#e65100',
+            badgeIcon: '🔥',
+            hp: '90'
+        },
+        dark:   {
+            fill: '#5c3a21',
+            border: '#38200f',
+            label: '濃郁朱古力系',
+            cardBg1: '#efebe9',
+            cardBg2: '#bcaaa4',
+            cardAccent: '#4e342e',
+            badgeIcon: '🍫',
+            hp: '100'
+        }
     };
 
     // 15 Strengths designed to prompt story events
@@ -886,6 +1150,8 @@
     let pointerMovedDistance = 0;
 
     let shelfCollection = [];
+    let lastGeneratedCardDataUrl = '';
+    let lastGeneratedCardBlob = null;
 
     /* ==========================================
        3. CANVAS & GEOMETRY SETUP
@@ -1149,7 +1415,23 @@
     ========================================== */
     let speechTimeout = null;
     let toggleFlipNext = true;
-    let nextTraitTalkToggle = 'both'; // alternates between 'strength', 'weakness', and 'both'
+    let nextTraitTalkToggle = 'both';
+
+    function hasCannotJumpWeakness() {
+        return Boolean(currentTraits.weakness && currentTraits.weakness.includes('唔識跳起'));
+    }
+
+    function updateJumpButtonState() {
+        const jumpBtn = document.getElementById('jump-flip-btn');
+        if (!jumpBtn) return;
+        if (hasCannotJumpWeakness()) {
+            jumpBtn.classList.add('btn-disabled-look');
+            jumpBtn.textContent = '🦘 唔識跳起';
+        } else {
+            jumpBtn.classList.remove('btn-disabled-look');
+            jumpBtn.textContent = '🤸 跳起翻筋斗';
+        }
+    }
 
     function showSpeechBubble(customMessage, bubbleType = 'default') {
         const nameInput = document.getElementById('gb-name').value.trim() || '薑餅仔';
@@ -1162,27 +1444,26 @@
         if (speechTimeout) clearTimeout(speechTimeout);
         speechTimeout = setTimeout(() => {
             speechBubble.classList.remove('show');
-        }, 3800);
+        }, 3200);
     }
 
-    // Generate speech bubble text that matches the current gingerbread's strength and/or weakness
     function getTraitSpeech(modeType) {
         const s = currentTraits.strength || '跑得快';
         const w = currentTraits.weakness || '怕水 💧';
 
         if (modeType === 'strength') {
             return {
-                text: `我最叻係「${s}」！有咩難題交俾我啦！💪`,
+                text: `我最叻係「${s}」！💪`,
                 type: 'strength'
             };
         } else if (modeType === 'weakness') {
             return {
-                text: `哎呀～我嘅弱點係「${w}」，千祈唔好俾我遇到呀！💦`,
+                text: `我嘅弱點係「${w}」呀！💦`,
                 type: 'weakness'
             };
         } else {
             return {
-                text: `我最叻「${s}」，不過我「${w}」呀！✨`,
+                text: `我最叻「${s}」，但弱點係「${w}」！✨`,
                 type: 'default'
             };
         }
@@ -1196,6 +1477,13 @@
 
     function speakWeakness() {
         startWaveMotion();
+        if (hasCannotJumpWeakness()) {
+            canvas.classList.remove('anim-flip', 'anim-jump', 'anim-no-jump');
+            void canvas.offsetWidth;
+            canvas.classList.add('anim-no-jump');
+            showSpeechBubble(`哎呀～我嘅弱點係「${currentTraits.weakness}」，所以跳唔起又翻唔到筋斗呀！💦`, 'weakness');
+            return;
+        }
         const speech = getTraitSpeech('weakness');
         showSpeechBubble(speech.text, speech.type);
     }
@@ -1229,32 +1517,47 @@
     }
 
     function triggerJumpAndFlip() {
-        const cannotJump = currentTraits.weakness && currentTraits.weakness.includes('唔識跳起');
         startWaveMotion();
-
-        canvas.classList.remove('anim-flip', 'anim-jump');
+        canvas.classList.remove('anim-flip', 'anim-jump', 'anim-no-jump');
         void canvas.offsetWidth;
 
-        if (cannotJump) {
-            canvas.classList.add('anim-flip');
-            showSpeechBubble(`雖然我弱點係「${currentTraits.weakness}」，但我靠「${currentTraits.strength}」翻筋斗！🤸`, 'weakness');
-        } else {
-            if (toggleFlipNext) {
-                canvas.classList.add('anim-flip');
-            } else {
-                canvas.classList.add('anim-jump');
-            }
-            toggleFlipNext = !toggleFlipNext;
-            cycleTraitSpeech();
+        // If weakness is 唔識跳起, the gingerbread man CANNOT jump or flip!
+        if (hasCannotJumpWeakness()) {
+            canvas.classList.add('anim-no-jump');
+            showSpeechBubble(`哎呀～我「${currentTraits.weakness}」，跳唔起又翻唔到筋斗呀！💦`, 'weakness');
+            return;
         }
+
+        // Also if the speech bubble is about to announce a weakness that is 唔識跳起, block jump
+        if (toggleFlipNext) {
+            canvas.classList.add('anim-flip');
+        } else {
+            canvas.classList.add('anim-jump');
+        }
+        toggleFlipNext = !toggleFlipNext;
+        cycleTraitSpeech();
     }
 
     function triggerPetAction() {
-        triggerJumpAndFlip();
+        if (hasCannotJumpWeakness()) {
+            startWaveMotion();
+            canvas.classList.remove('anim-flip', 'anim-jump', 'anim-no-jump');
+            void canvas.offsetWidth;
+            canvas.classList.add('anim-no-jump');
+            if (nextTraitTalkToggle === 'strength') {
+                speakStrength();
+                nextTraitTalkToggle = 'weakness';
+            } else {
+                showSpeechBubble(`哎呀～我「${currentTraits.weakness}」，只可以揮手唔識跳呀！💦`, 'weakness');
+                nextTraitTalkToggle = 'strength';
+            }
+        } else {
+            triggerJumpAndFlip();
+        }
     }
 
     canvas.addEventListener('animationend', () => {
-        canvas.classList.remove('anim-flip', 'anim-jump');
+        canvas.classList.remove('anim-flip', 'anim-jump', 'anim-no-jump');
     });
 
     function animateWave(now) {
@@ -1320,13 +1623,21 @@
         currentTraits = { strength: s, weakness: w };
         document.getElementById('strength-text').textContent = s;
         document.getElementById('weakness-text').textContent = w;
+        updateJumpButtonState();
         updateStoryPrompt();
 
         if (mode === 'play') {
             nextTraitTalkToggle = 'both';
             startWaveMotion();
-            const speech = getTraitSpeech('both');
-            showSpeechBubble(speech.text, speech.type);
+            if (hasCannotJumpWeakness()) {
+                canvas.classList.remove('anim-flip', 'anim-jump', 'anim-no-jump');
+                void canvas.offsetWidth;
+                canvas.classList.add('anim-no-jump');
+                showSpeechBubble(`我最叻「${s}」，但弱點係「${w}」跳唔起呀！💦`, 'weakness');
+            } else {
+                const speech = getTraitSpeech('both');
+                showSpeechBubble(speech.text, speech.type);
+            }
         }
     }
 
@@ -1352,7 +1663,7 @@
 
     function finishDecorating() {
         mode = 'play';
-        document.getElementById('mode-badge').textContent = '步驟 2：改名、睇故事能力卡同埋同薑餅人玩！🎉';
+        document.getElementById('mode-badge').textContent = '步驟 2：改名、睇故事能力卡同埋匯出閃卡！🎉';
         document.getElementById('decorate-toolbar').style.display = 'none';
         document.getElementById('decorate-actions').style.display = 'none';
         document.getElementById('play-controls').classList.add('active');
@@ -1362,6 +1673,7 @@
         if (!currentTraits.strength) {
             rollTraits();
         } else {
+            updateJumpButtonState();
             updateStoryPrompt();
         }
         nextTraitTalkToggle = 'both';
@@ -1373,7 +1685,7 @@
         actorOffsetX = 0;
         actorOffsetY = 0;
         actor.style.transform = 'translate(0px, 0px)';
-        canvas.classList.remove('anim-flip', 'anim-jump');
+        canvas.classList.remove('anim-flip', 'anim-jump', 'anim-no-jump');
         speechBubble.classList.remove('show');
 
         document.getElementById('mode-badge').textContent = '步驟 1：揀餅底同埋畫糖霜裝飾 🎨';
@@ -1394,7 +1706,298 @@
     }
 
     /* ==========================================
-       7. SHELF COLLECTION SYSTEM
+       7. POKÉMON-STYLE TRADING CARD PNG EXPORTER
+    ========================================== */
+    function wrapChineseText(context, text, x, y, maxWidth, lineHeight) {
+        const chars = Array.from(text);
+        let line = '';
+        let currentY = y;
+
+        for (let i = 0; i < chars.length; i++) {
+            const testLine = line + chars[i];
+            const metrics = context.measureText(testLine);
+            if (metrics.width > maxWidth && line.length > 0) {
+                context.fillText(line, x, currentY);
+                line = chars[i];
+                currentY += lineHeight;
+            } else {
+                line = testLine;
+            }
+        }
+        if (line) {
+            context.fillText(line, x, currentY);
+            currentY += lineHeight;
+        }
+        return currentY;
+    }
+
+    function exportPokemonCard() {
+        const prevAngle = waveAngle;
+        waveAngle = -0.25;
+        renderGingerbread();
+
+        const cardCanvas = document.createElement('canvas');
+        cardCanvas.width = 640;
+        cardCanvas.height = 900;
+        const cCtx = cardCanvas.getContext('2d');
+
+        const baseInfo = BASE_COLORS[currentBase];
+        const gbName = document.getElementById('gb-name').value.trim() || '快樂薑餅仔';
+        const strength = currentTraits.strength || '跑得快過聖誕鹿車 ⚡';
+        const weakness = currentTraits.weakness || '怕水 💧';
+
+        // 1. Outer Holographic Gold Frame
+        const borderGrad = cCtx.createLinearGradient(0, 0, 640, 900);
+        borderGrad.addColorStop(0, '#ffe082');
+        borderGrad.addColorStop(0.3, '#ffb300');
+        borderGrad.addColorStop(0.5, '#fff8e1');
+        borderGrad.addColorStop(0.7, '#ffa000');
+        borderGrad.addColorStop(1, '#ffca28');
+
+        cCtx.fillStyle = borderGrad;
+        cCtx.beginPath();
+        cCtx.roundRect(0, 0, 640, 900, 36);
+        cCtx.fill();
+
+        cCtx.lineWidth = 4;
+        cCtx.strokeStyle = '#8d6e63';
+        cCtx.beginPath();
+        cCtx.roundRect(14, 14, 612, 872, 28);
+        cCtx.stroke();
+
+        // 2. Inner Elemental Card Background
+        const bgGrad = cCtx.createLinearGradient(24, 24, 616, 876);
+        bgGrad.addColorStop(0, baseInfo.cardBg1);
+        bgGrad.addColorStop(0.6, baseInfo.cardBg2);
+        bgGrad.addColorStop(1, baseInfo.cardBg1);
+
+        cCtx.fillStyle = bgGrad;
+        cCtx.beginPath();
+        cCtx.roundRect(22, 22, 596, 856, 24);
+        cCtx.fill();
+
+        cCtx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+        for (let i = 0; i < 28; i++) {
+            const sx = 40 + ((i * 97) % 560);
+            const sy = 40 + ((i * 137) % 820);
+            cCtx.beginPath();
+            cCtx.arc(sx, sy, (i % 3) + 2, 0, Math.PI * 2);
+            cCtx.fill();
+        }
+
+        // 3. Top Pokémon-Style Header Bar
+        cCtx.fillStyle = baseInfo.cardAccent;
+        cCtx.beginPath();
+        cCtx.roundRect(44, 42, 118, 32, 16);
+        cCtx.fill();
+
+        cCtx.fillStyle = '#ffffff';
+        cCtx.font = 'bold 17px "PingFang HK", "Microsoft JhengHei", sans-serif';
+        cCtx.textAlign = 'center';
+        cCtx.fillText('基礎薑餅寶貝', 103, 64);
+
+        cCtx.fillStyle = '#3e2723';
+        cCtx.font = 'bold 34px "PingFang HK", "Microsoft JhengHei", sans-serif';
+        cCtx.textAlign = 'left';
+        cCtx.fillText(gbName, 174, 69);
+
+        cCtx.fillStyle = '#c62828';
+        cCtx.font = 'bold 20px "PingFang HK", "Microsoft JhengHei", sans-serif';
+        cCtx.textAlign = 'right';
+        cCtx.fillText('HP', 478, 67);
+
+        cCtx.fillStyle = '#b71c1c';
+        cCtx.font = 'bold 36px "PingFang HK", "Microsoft JhengHei", sans-serif';
+        cCtx.fillText(baseInfo.hp, 545, 69);
+
+        cCtx.fillStyle = baseInfo.fill;
+        cCtx.strokeStyle = '#ffffff';
+        cCtx.lineWidth = 3;
+        cCtx.beginPath();
+        cCtx.arc(574, 57, 20, 0, Math.PI * 2);
+        cCtx.fill();
+        cCtx.stroke();
+
+        cCtx.font = '20px sans-serif';
+        cCtx.textAlign = 'center';
+        cCtx.fillText(baseInfo.badgeIcon, 574, 64);
+
+        // 4. Character Illustration Frame
+        cCtx.save();
+        cCtx.shadowColor = 'rgba(0,0,0,0.22)';
+        cCtx.shadowBlur = 12;
+        cCtx.shadowOffsetY = 5;
+
+        cCtx.fillStyle = '#ffd54f';
+        cCtx.beginPath();
+        cCtx.roundRect(46, 86, 548, 360, 18);
+        cCtx.fill();
+        cCtx.restore();
+
+        const stageGrad = cCtx.createRadialGradient(320, 266, 20, 320, 266, 280);
+        stageGrad.addColorStop(0, '#ffffff');
+        stageGrad.addColorStop(0.65, '#e3f2fd');
+        stageGrad.addColorStop(1, '#bbdefb');
+
+        cCtx.fillStyle = stageGrad;
+        cCtx.beginPath();
+        cCtx.roundRect(56, 96, 528, 340, 12);
+        cCtx.fill();
+
+        cCtx.fillStyle = '#f1f8e9';
+        cCtx.beginPath();
+        cCtx.ellipse(320, 425, 270, 42, 0, 0, Math.PI * 2);
+        cCtx.fill();
+
+        const gbHeight = 325;
+        const gbWidth = (canvas.width / canvas.height) * gbHeight;
+        cCtx.drawImage(canvas, 320 - gbWidth / 2, 104, gbWidth, gbHeight);
+
+        waveAngle = prevAngle;
+        renderGingerbread();
+
+        // 5. Subtitle Info Strip
+        cCtx.fillStyle = '#5d4037';
+        cCtx.beginPath();
+        cCtx.roundRect(64, 454, 512, 28, 14);
+        cCtx.fill();
+
+        cCtx.fillStyle = '#ffe082';
+        cCtx.font = 'bold 15px "PingFang HK", "Microsoft JhengHei", sans-serif';
+        cCtx.textAlign = 'center';
+        cCtx.fillText(`NO. 1225  |  屬性：${baseInfo.label}  |  聖誕限定收藏卡`, 320, 473);
+
+        // 6. Move 1: Strength Attack Section
+        cCtx.fillStyle = 'rgba(255, 255, 255, 0.86)';
+        cCtx.strokeStyle = '#2e7d32';
+        cCtx.lineWidth = 3;
+        cCtx.beginPath();
+        cCtx.roundRect(46, 496, 548, 122, 16);
+        cCtx.fill();
+        cCtx.stroke();
+
+        cCtx.fillStyle = '#2e7d32';
+        cCtx.beginPath();
+        cCtx.roundRect(62, 510, 148, 30, 15);
+        cCtx.fill();
+
+        cCtx.fillStyle = '#ffffff';
+        cCtx.font = 'bold 17px "PingFang HK", "Microsoft JhengHei", sans-serif';
+        cCtx.textAlign = 'center';
+        cCtx.fillText('⭐ 強項招式', 136, 531);
+
+        cCtx.fillStyle = '#1b5e20';
+        cCtx.font = 'bold 28px "PingFang HK", "Microsoft JhengHei", sans-serif';
+        cCtx.textAlign = 'right';
+        cCtx.fillText('+100', 574, 534);
+
+        cCtx.fillStyle = '#1b5e20';
+        cCtx.font = 'bold 22px "PingFang HK", "Microsoft JhengHei", sans-serif';
+        cCtx.textAlign = 'left';
+        wrapChineseText(cCtx, strength, 66, 572, 508, 30);
+
+        // 7. Weakness Bar
+        cCtx.fillStyle = '#ffebee';
+        cCtx.strokeStyle = '#c62828';
+        cCtx.lineWidth = 3;
+        cCtx.beginPath();
+        cCtx.roundRect(46, 632, 548, 108, 16);
+        cCtx.fill();
+        cCtx.stroke();
+
+        cCtx.fillStyle = '#c62828';
+        cCtx.beginPath();
+        cCtx.roundRect(62, 646, 162, 30, 15);
+        cCtx.fill();
+
+        cCtx.fillStyle = '#ffffff';
+        cCtx.font = 'bold 17px "PingFang HK", "Microsoft JhengHei", sans-serif';
+        cCtx.textAlign = 'center';
+        cCtx.fillText('💦 弱點 (傷害×2)', 143, 667);
+
+        cCtx.fillStyle = '#b71c1c';
+        cCtx.font = 'bold 22px "PingFang HK", "Microsoft JhengHei", sans-serif';
+        cCtx.textAlign = 'left';
+        wrapChineseText(cCtx, weakness, 66, 706, 508, 28);
+
+        // 8. Story Prompt Box
+        cCtx.fillStyle = '#fff8e1';
+        cCtx.strokeStyle = '#ff8f00';
+        cCtx.lineWidth = 2.5;
+        cCtx.beginPath();
+        cCtx.roundRect(46, 754, 548, 96, 14);
+        cCtx.fill();
+        cCtx.stroke();
+
+        const storyText = `💡 故事開頭：聖誕夜，${gbName}想靠「${strength}」完成任務，但因為佢「${weakness}」遇上大危機！`;
+        cCtx.fillStyle = '#e65100';
+        cCtx.font = 'bold 17px "PingFang HK", "Microsoft JhengHei", sans-serif';
+        cCtx.textAlign = 'left';
+        wrapChineseText(cCtx, storyText, 62, 784, 516, 24);
+
+        cCtx.fillStyle = '#5d4037';
+        cCtx.font = 'bold 13px "PingFang HK", "Microsoft JhengHei", sans-serif';
+        cCtx.textAlign = 'center';
+        cCtx.fillText('🎄 聖誕薑餅人工作坊 ★ 故事創作閃卡 🎄', 320, 868);
+
+        lastGeneratedCardDataUrl = cardCanvas.toDataURL('image/png');
+        const previewImg = document.getElementById('card-preview-img');
+        previewImg.src = lastGeneratedCardDataUrl;
+
+        cardCanvas.toBlob((blob) => {
+            lastGeneratedCardBlob = blob;
+            const shareBtn = document.getElementById('share-card-btn');
+            if (navigator.canShare && blob) {
+                const file = new File([blob], `${gbName}_閃卡.png`, { type: 'image/png' });
+                if (navigator.canShare({ files: [file] })) {
+                    shareBtn.style.display = 'inline-flex';
+                } else {
+                    shareBtn.style.display = 'none';
+                }
+            }
+        }, 'image/png');
+
+        document.getElementById('card-modal').classList.add('show');
+    }
+
+    function downloadCardPng() {
+        if (!lastGeneratedCardDataUrl) return;
+        const gbName = document.getElementById('gb-name').value.trim() || '快樂薑餅仔';
+        const link = document.createElement('a');
+        link.download = `${gbName}_薑餅人閃卡.png`;
+        link.href = lastGeneratedCardDataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    async function shareCardPng() {
+        if (!lastGeneratedCardBlob) return;
+        const gbName = document.getElementById('gb-name').value.trim() || '快樂薑餅仔';
+        const file = new File([lastGeneratedCardBlob], `${gbName}_薑餅人閃卡.png`, { type: 'image/png' });
+        try {
+            await navigator.share({
+                title: `${gbName} - 聖誕薑餅人閃卡`,
+                text: `睇下我設計嘅薑餅人「${gbName}」故事閃卡！`,
+                files: [file]
+            });
+        } catch (err) {
+            // User cancelled share sheet
+        }
+    }
+
+    function closeCardModal() {
+        document.getElementById('card-modal').classList.remove('show');
+    }
+
+    function handleModalBackdropClick(e) {
+        if (e.target.id === 'card-modal') {
+            closeCardModal();
+        }
+    }
+
+    /* ==========================================
+       8. SHELF COLLECTION SYSTEM
     ========================================== */
     function saveToShelf() {
         const prevAngle = waveAngle;
@@ -1460,6 +2063,7 @@
         document.getElementById('gb-name').value = item.name;
         document.getElementById('strength-text').textContent = item.traits.strength;
         document.getElementById('weakness-text').textContent = item.traits.weakness;
+        updateJumpButtonState();
         updateStoryPrompt();
 
         actorOffsetX = 0;
