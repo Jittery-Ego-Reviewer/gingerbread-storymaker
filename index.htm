@@ -9,17 +9,17 @@
             --festive-red: #d32f2f;
             --festive-dark-red: #9a0007;
             --festive-green: #2e7d32;
-            --festive-light-green: #60ad5e;
             --festive-gold: #ffd54f;
             --cream-bg: #fff8e7;
             --wood-light: #8d6e63;
-            --wood-dark: #5d4037;
+            --wood-dark: #4e342e;
         }
 
         * {
             box-sizing: border-box;
             user-select: none;
             -webkit-user-select: none;
+            -webkit-touch-callout: none;
         }
 
         html, body {
@@ -28,6 +28,7 @@
             width: 100%;
             height: 100dvh;
             overflow: hidden;
+            overscroll-behavior: none;
             font-family: "jf-openhuninn", "PingFang HK", "Microsoft JhengHei", "Heiti TC", sans-serif;
             background: radial-gradient(circle at top, #b71c1c, #4a0000);
             color: #3e2723;
@@ -39,15 +40,11 @@
         /* Animated Snowflakes */
         .snow-container {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             pointer-events: none;
             z-index: 1;
             overflow: hidden;
         }
-
         .snowflake {
             position: absolute;
             top: -20px;
@@ -55,234 +52,123 @@
             font-size: 1rem;
             animation: fall linear infinite;
         }
-
         @keyframes fall {
             0% { transform: translateY(-20px) rotate(0deg); }
             100% { transform: translateY(105dvh) rotate(360deg); }
         }
 
-        /* Compact Header */
+        /* Header with Step Indicator */
         header {
             position: relative;
             z-index: 2;
             flex-shrink: 0;
-            text-align: center;
-            padding: 4px 10px;
+            padding: 6px 12px;
             background: repeating-linear-gradient(
                 45deg,
-                #c62828,
-                #c62828 16px,
-                #ffffff 16px,
-                #ffffff 32px,
-                #2e7d32 32px,
-                #2e7d32 48px,
-                #ffffff 48px,
-                #ffffff 64px
+                #c62828, #c62828 18px,
+                #ffffff 18px, #ffffff 36px,
+                #2e7d32 36px, #2e7d32 54px,
+                #ffffff 54px, #ffffff 72px
             );
             box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .header-banner {
-            display: inline-flex;
+        .header-bar {
+            display: flex;
             align-items: center;
-            gap: 10px;
+            justify-content: space-between;
+            gap: 12px;
             background: var(--cream-bg);
-            padding: 3px 16px;
+            padding: 4px 16px;
             border-radius: 40px;
             border: 3px solid var(--festive-gold);
-            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+            width: 100%;
+            max-width: 1100px;
         }
 
-        .header-banner h1 {
+        .header-title {
             margin: 0;
-            font-size: clamp(0.92rem, 2vw, 1.3rem);
+            font-size: clamp(0.95rem, 2vw, 1.25rem);
             color: var(--festive-red);
+            white-space: nowrap;
         }
 
-        .header-banner p {
-            margin: 0;
-            font-size: clamp(0.72rem, 1.3vw, 0.88rem);
-            color: var(--festive-green);
+        /* 2-Step Progress Pills */
+        .step-pills {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .step-pill {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: clamp(0.75rem, 1.4vw, 0.9rem);
             font-weight: bold;
+            background: #e0e0e0;
+            color: #757575;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .step-pill.active {
+            background: var(--festive-green);
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(46, 125, 50, 0.4);
         }
 
-        @media (max-width: 650px), (max-height: 540px) {
-            .header-banner p {
-                display: none;
-            }
-        }
-
-        /* Main One-Page No-Scroll Layout */
+        /* =========================================================
+           TWO-STEP CONTAINER LAYOUT
+           Step 1: Full-width spacious decorating canvas + big tools
+           Step 2: Gingerbread Stage + Traits Card + Collection Shelf
+        ========================================================= */
         .app-container {
             position: relative;
             z-index: 2;
             flex: 1;
             min-height: 0;
             width: 100%;
-            max-width: 1200px;
+            max-width: 1160px;
             margin: 0 auto;
-            padding: 6px 10px;
-            display: grid;
-            grid-template-columns: 1fr 250px;
-            gap: 8px;
+            padding: 8px 12px;
+            display: flex;
+            gap: 10px;
         }
 
-        /* Portrait Tablet & Phone Layout: Main Workshop on Top, Compact Shelf Dock at Bottom */
-        @media (max-width: 820px) and (orientation: portrait) {
-            .app-container {
-                grid-template-columns: 1fr;
-                grid-template-rows: 1fr auto;
-                gap: 6px;
-                padding: 5px 8px;
-            }
-        }
-
-        /* Card Panels */
-        .panel {
+        /* Main Workshop Card */
+        .main-panel {
+            flex: 1;
+            min-width: 0;
+            min-height: 0;
             background: var(--cream-bg);
-            border-radius: 16px;
+            border-radius: 18px;
             border: 3px solid var(--festive-gold);
             box-shadow: 0 6px 18px rgba(0,0,0,0.3);
-            padding: 6px 10px;
+            padding: 10px;
             display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 0;
+            flex-direction: row;
+            gap: 12px;
             overflow: hidden;
         }
 
-        .main-panel {
-            justify-content: space-between;
-        }
-
-        /* Workshop Split Wrapper (Allows side-by-side stage + controls in Phone Landscape) */
-        .workshop-body {
-            width: 100%;
-            flex: 1;
-            min-height: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            gap: 5px;
-        }
-
+        /* Left / Top: Big Gingerbread Stage */
         .stage-column {
-            width: 100%;
-            flex: 1;
+            flex: 1.25;
+            min-width: 0;
             min-height: 0;
             display: flex;
             flex-direction: column;
-            align-items: center;
         }
 
-        .controls-column {
-            width: 100%;
-            flex-shrink: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        /* Mode Indicator */
-        .step-badge {
-            flex-shrink: 0;
-            background: var(--festive-green);
-            color: white;
-            padding: 2px 12px;
-            border-radius: 14px;
-            font-weight: bold;
-            font-size: clamp(0.72rem, 1.4vw, 0.88rem);
-            margin-bottom: 4px;
-        }
-
-        /* Compact Toolbar */
-        .toolbar {
-            flex-shrink: 0;
-            width: 100%;
-            background: #fff;
-            border-radius: 10px;
-            padding: 5px 8px;
-            margin-bottom: 4px;
-            border: 2px dashed #d7ccc8;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4px 10px;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .tool-group {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            flex-wrap: nowrap;
-        }
-
-        .tool-label {
-            font-weight: bold;
-            font-size: 0.76rem;
-            color: #5d4037;
-            white-space: nowrap;
-        }
-
-        /* Buttons & Swatches */
-        .swatch-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 3px;
-            padding: 3px 7px;
-            border-radius: 18px;
-            border: 2px solid transparent;
-            background: #f5f5f5;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 0.75rem;
-            white-space: nowrap;
-            transition: transform 0.1s, border-color 0.1s;
-        }
-
-        .swatch-btn.active {
-            border-color: #ff6f00;
-            background: #fff3e0;
-            box-shadow: 0 2px 5px rgba(255, 111, 0, 0.25);
-        }
-
-        .color-dot {
-            width: 13px;
-            height: 13px;
-            border-radius: 50%;
-            border: 1.5px solid rgba(0,0,0,0.25);
-            display: inline-block;
-            flex-shrink: 0;
-        }
-
-        .size-btn {
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            border: 2px solid #bcaaa4;
-            background: white;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0;
-        }
-
-        .size-btn.active {
-            border-color: var(--festive-red);
-            background: #ffebee;
-        }
-
-        /* Flexible Stage Area */
         .stage-wrapper {
             position: relative;
             width: 100%;
             flex: 1;
             min-height: 0;
             background: radial-gradient(circle, #ffffff 0%, #f3e5ab 100%);
-            border-radius: 14px;
+            border-radius: 16px;
             border: 3px solid #d7ccc8;
             box-shadow: inset 0 3px 10px rgba(0,0,0,0.08);
             overflow: hidden;
@@ -297,11 +183,12 @@
             border-color: #81d4fa;
         }
 
+        /* Gingerbread Actor & Large Touch Canvas */
         #gingerbread-actor {
             position: relative;
-            height: 92%;
-            max-height: 350px;
-            max-width: 95%;
+            height: 95%;
+            max-height: 480px;
+            max-width: 96%;
             aspect-ratio: 320 / 380;
             touch-action: none;
             display: flex;
@@ -314,7 +201,157 @@
             height: 100%;
             display: block;
             cursor: crosshair;
+            touch-action: none;
             transform-origin: center center;
+        }
+
+        /* Right / Bottom: Spacious Step Controls */
+        .controls-column {
+            flex: 1;
+            min-width: 250px;
+            max-width: 400px;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Step 1 Panel: Decorating Tools */
+        .step1-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+            height: 100%;
+            justify-content: space-evenly;
+        }
+
+        .tool-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 10px 12px;
+            border: 2px dashed #d7ccc8;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .tool-title {
+            font-weight: bold;
+            font-size: clamp(0.85rem, 1.5vw, 1rem);
+            color: #5d4037;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .swatch-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        /* Extra-large, tablet-friendly buttons */
+        .swatch-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 8px;
+            border-radius: 14px;
+            border: 3px solid #e0e0e0;
+            background: #f9f9f9;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: clamp(0.82rem, 1.4vw, 0.96rem);
+            color: #3e2723;
+            transition: transform 0.1s, border-color 0.15s, background 0.15s;
+        }
+        .swatch-btn:active {
+            transform: scale(0.96);
+        }
+        .swatch-btn.active {
+            border-color: #ff6f00;
+            background: #fff3e0;
+            box-shadow: 0 3px 8px rgba(255, 111, 0, 0.25);
+        }
+
+        .color-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid rgba(0,0,0,0.25);
+            flex-shrink: 0;
+        }
+
+        .size-btn {
+            height: 44px;
+            border-radius: 14px;
+            border: 3px solid #e0e0e0;
+            background: #f9f9f9;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            color: #5d4037;
+        }
+        .size-btn.active {
+            border-color: var(--festive-red);
+            background: #ffebee;
+        }
+
+        .step1-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .btn-finish-large {
+            grid-column: 1 / -1;
+            padding: 12px 16px !important;
+            font-size: clamp(0.95rem, 1.8vw, 1.15rem) !important;
+            border-radius: 16px !important;
+            justify-content: center;
+        }
+
+        /* Step 2 Panel: Traits, Naming & Actions (Hidden in Step 1) */
+        .step2-controls {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Step 2 Wooden Shelf (Hidden in Step 1, shown in Step 2!) */
+        .shelf-panel {
+            display: none;
+            width: 225px;
+            flex-shrink: 0;
+            background: var(--wood-dark);
+            border-radius: 18px;
+            border: 3px solid #3e2723;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+            padding: 10px;
+            color: #fff8e7;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        /* Toggle classes when in Step 2 */
+        body.mode-step2 .step1-controls {
+            display: none;
+        }
+        body.mode-step2 .step2-controls {
+            display: flex;
+        }
+        body.mode-step2 .shelf-panel {
+            display: flex;
         }
 
         /* Starfall-style Jump & Flip Animations */
@@ -326,7 +363,6 @@
             90%  { transform: translateY(4px) rotate(360deg) scale(1.04, 0.95); }
             100% { transform: translateY(0) rotate(360deg) scale(1); }
         }
-
         @keyframes doubleJumpAnim {
             0%   { transform: translateY(0) scale(1); }
             20%  { transform: translateY(-48px) scale(1.05) rotate(-8deg); }
@@ -335,8 +371,6 @@
             85%  { transform: translateY(4px) scale(1.04, 0.95) rotate(0deg); }
             100% { transform: translateY(0) scale(1) rotate(0deg); }
         }
-
-        /* Grounded Wiggle Animation when Weakness is 唔識跳起 (Feet stay on ground) */
         @keyframes groundedStrainAnim {
             0%   { transform: translateY(0) scale(1, 1); }
             25%  { transform: translateY(6px) scale(1.08, 0.9) rotate(-4deg); }
@@ -345,117 +379,73 @@
             100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
         }
 
-        #gb-canvas.anim-flip {
-            animation: jumpAndFlipAnim 0.85s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
+        #gb-canvas.anim-flip { animation: jumpAndFlipAnim 0.85s cubic-bezier(0.25, 0.8, 0.25, 1); }
+        #gb-canvas.anim-jump { animation: doubleJumpAnim 0.75s ease-in-out; }
+        #gb-canvas.anim-no-jump { animation: groundedStrainAnim 0.55s ease-in-out; }
 
-        #gb-canvas.anim-jump {
-            animation: doubleJumpAnim 0.75s ease-in-out;
-        }
+        .play-cursor #gb-canvas { cursor: grab; }
+        .play-cursor #gb-canvas:active { cursor: grabbing; }
 
-        #gb-canvas.anim-no-jump {
-            animation: groundedStrainAnim 0.55s ease-in-out;
-        }
-
-        .play-cursor #gb-canvas {
-            cursor: grab;
-        }
-
-        .play-cursor #gb-canvas:active {
-            cursor: grabbing;
-        }
-
-        /* Compact Top-Docked Speech Bubble (Does NOT block the Gingerbread Man) */
+        /* Compact Top-Docked Speech Bubble */
         .speech-bubble {
             position: absolute;
-            top: 6px;
+            top: 8px;
             left: 50%;
             transform: translateX(-50%) scale(0);
             transform-origin: top center;
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.94);
             color: var(--festive-red);
             border: 2px solid var(--festive-red);
-            padding: 3px 10px;
-            border-radius: 12px;
+            padding: 4px 12px;
+            border-radius: 14px;
             font-weight: bold;
-            font-size: clamp(0.68rem, 1.2vw, 0.8rem);
-            line-height: 1.2;
+            font-size: clamp(0.72rem, 1.3vw, 0.86rem);
+            line-height: 1.25;
             max-width: 92%;
             width: max-content;
             white-space: normal;
             text-align: center;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.16);
             pointer-events: none;
-            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.2s, color 0.2s;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             z-index: 10;
         }
-
         .speech-bubble.bubble-strength {
             border-color: var(--festive-green);
             color: #1b5e20;
-            background: rgba(241, 248, 233, 0.92);
+            background: rgba(241, 248, 233, 0.95);
         }
-
         .speech-bubble.bubble-weakness {
             border-color: var(--festive-red);
             color: #b71c1c;
-            background: rgba(255, 235, 238, 0.92);
+            background: rgba(255, 235, 238, 0.95);
         }
-
-        .speech-bubble::after {
-            content: '';
-            position: absolute;
-            bottom: -6px;
-            left: 50%;
-            transform: translateX(-50%);
-            border-width: 6px 6px 0;
-            border-style: solid;
-            border-color: currentColor transparent;
-            display: block;
-            width: 0;
-        }
-
         .speech-bubble.show {
             transform: translateX(-50%) scale(1);
         }
 
-        /* Action Buttons */
-        .action-bar {
-            flex-shrink: 0;
-            margin-top: 4px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-            justify-content: center;
-            width: 100%;
-        }
-
+        /* General Buttons */
         .btn {
-            padding: 5px 10px;
-            border-radius: 20px;
+            padding: 8px 12px;
+            border-radius: 14px;
             border: none;
-            font-size: clamp(0.72rem, 1.3vw, 0.84rem);
+            font-size: clamp(0.78rem, 1.4vw, 0.9rem);
             font-weight: bold;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 4px;
-            box-shadow: 0 2px 0 rgba(0,0,0,0.2);
-            transition: transform 0.1s, opacity 0.2s;
+            justify-content: center;
+            gap: 5px;
+            box-shadow: 0 3px 0 rgba(0,0,0,0.2);
+            transition: transform 0.1s;
             font-family: inherit;
             white-space: nowrap;
         }
-
         .btn:active {
             transform: translateY(2px);
             box-shadow: 0 1px 0 rgba(0,0,0,0.2);
         }
-
-        .btn.btn-disabled-look {
-            background: #9e9e9e;
-            color: #f5f5f5;
-        }
-
+        .btn.btn-disabled-look { background: #9e9e9e; color: #f5f5f5; }
         .btn-green { background: var(--festive-green); color: white; }
         .btn-red { background: var(--festive-red); color: white; }
         .btn-gold { background: #ff8f00; color: white; }
@@ -463,44 +453,26 @@
         .btn-blue { background: #0277bd; color: white; }
         .btn-outline { background: white; color: #5d4037; border: 2px solid #bcaaa4; }
 
-        /* Play Mode Info Card (Compact for No-Scroll) */
-        .play-controls {
-            display: none;
-            flex-shrink: 0;
-            width: 100%;
-            margin-top: 4px;
-            background: #fff;
+        /* Step 2 Components */
+        .name-card {
+            background: #ffffff;
             border-radius: 12px;
-            padding: 6px 8px;
-            border: 2px solid var(--festive-gold);
-        }
-
-        .play-controls.active {
-            display: block;
-        }
-
-        .top-play-row {
+            padding: 8px 10px;
+            border: 2px solid #ffe082;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 6px;
+            gap: 8px;
             flex-wrap: wrap;
-            margin-bottom: 4px;
         }
-
-        .name-group {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
         .name-input {
-            padding: 3px 8px;
-            font-size: 0.82rem;
-            border-radius: 14px;
+            padding: 5px 10px;
+            font-size: 0.92rem;
+            border-radius: 10px;
             border: 2px solid #ffb74d;
             outline: none;
-            width: 125px;
+            flex: 1;
+            min-width: 110px;
             text-align: center;
             font-weight: bold;
             color: #3e2723;
@@ -510,205 +482,128 @@
 
         .stats-card {
             background: #fff8e1;
-            border-radius: 8px;
-            padding: 4px 6px;
-            border: 1.5px dashed #ffb300;
+            border-radius: 14px;
+            padding: 8px 10px;
+            border: 2px dashed #ffb300;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+            justify-content: center;
         }
-
         .stats-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 5px;
-            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
-
         .stat-box {
-            padding: 3px 6px;
-            border-radius: 6px;
-            font-size: clamp(0.68rem, 1.2vw, 0.8rem);
-            line-height: 1.2;
+            padding: 8px 10px;
+            border-radius: 10px;
+            font-size: clamp(0.78rem, 1.35vw, 0.92rem);
+            line-height: 1.3;
             cursor: pointer;
-            transition: transform 0.1s;
         }
-
-        .stat-box:active {
-            transform: scale(0.98);
-        }
-
         .stat-strength {
             background: #e8f5e9;
-            border-left: 3px solid #2e7d32;
+            border-left: 4px solid #2e7d32;
             color: #1b5e20;
         }
-
         .stat-weakness {
             background: #ffebee;
-            border-left: 3px solid #c62828;
+            border-left: 4px solid #c62828;
             color: #b71c1c;
         }
-
         .story-prompt-box {
-            margin-top: 4px;
             background: #fff3e0;
             border: 1.5px solid #ffb74d;
-            border-radius: 6px;
-            padding: 3px 6px;
-            font-size: clamp(0.66rem, 1.15vw, 0.78rem);
+            border-radius: 10px;
+            padding: 6px 8px;
+            font-size: clamp(0.72rem, 1.2vw, 0.84rem);
             color: #e65100;
-            line-height: 1.2;
-            text-align: left;
+            line-height: 1.3;
         }
 
-        .hint-banner {
-            flex-shrink: 0;
-            background: #e3f2fd;
-            color: #0d47a1;
-            padding: 2px 10px;
-            border-radius: 12px;
-            font-size: clamp(0.68rem, 1.2vw, 0.78rem);
-            font-weight: bold;
-            margin-bottom: 4px;
+        .step2-action-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+        .step2-action-grid .btn-full {
+            grid-column: 1 / -1;
+        }
+
+        /* Shelf Styling */
+        .shelf-header {
+            margin-bottom: 6px;
             text-align: center;
         }
-
-        /* Wooden Collection Shelf */
-        .shelf-panel {
-            background: #4e342e;
-            border: 3px solid #3e2723;
-            color: #fff8e7;
-            justify-content: flex-start;
-        }
-
-        .shelf-header {
-            width: 100%;
-            display: flex;
-            align-items: baseline;
-            justify-content: space-between;
-            gap: 4px;
-            margin-bottom: 4px;
-            flex-shrink: 0;
-        }
-
         .shelf-title {
-            font-size: clamp(0.82rem, 1.5vw, 1.02rem);
+            font-size: 0.98rem;
             color: var(--festive-gold);
             margin: 0;
-            white-space: nowrap;
         }
-
         .shelf-subtitle {
-            font-size: 0.68rem;
+            font-size: 0.72rem;
             color: #d7ccc8;
-            margin: 0;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            margin: 2px 0 0 0;
         }
-
         .shelf-rack {
-            width: 100%;
             flex: 1;
             min-height: 0;
             background: #3e2723;
-            border-radius: 10px;
-            padding: 6px;
+            border-radius: 12px;
+            padding: 8px;
             box-shadow: inset 0 4px 12px rgba(0,0,0,0.6);
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 6px;
-            align-content: start;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
             overflow-y: auto;
         }
-
-        /* Horizontal compact shelf strip on portrait phones/tablets */
-        @media (max-width: 820px) and (orientation: portrait) {
-            .shelf-panel {
-                padding: 5px 8px;
-            }
-            .shelf-rack {
-                display: flex;
-                flex-direction: row;
-                overflow-x: auto;
-                overflow-y: hidden;
-                height: 74px;
-                flex: none;
-                padding: 4px;
-                gap: 6px;
-                align-items: center;
-            }
-        }
-
         .shelf-empty {
-            grid-column: 1 / -1;
-            width: 100%;
             text-align: center;
-            padding: 10px 6px;
+            padding: 16px 8px;
             color: #a1887f;
-            font-size: 0.75rem;
+            font-size: 0.8rem;
         }
-
         .shelf-item {
             background: linear-gradient(180deg, #6d4c41 0%, #5d4037 85%, #8d6e63 85%, #4e342e 100%);
-            border-radius: 8px;
-            padding: 5px;
-            text-align: center;
+            border-radius: 10px;
+            padding: 6px 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
             cursor: pointer;
-            box-shadow: 0 3px 6px rgba(0,0,0,0.35);
             border: 2px solid #8d6e63;
-            transition: transform 0.12s, border-color 0.12s;
             flex-shrink: 0;
         }
-
-        @media (max-width: 820px) and (orientation: portrait) {
-            .shelf-item {
-                display: flex;
-                align-items: center;
-                gap: 5px;
-                padding: 3px 6px;
-                height: 62px;
-                text-align: left;
-            }
-        }
-
         .shelf-item:hover {
             border-color: var(--festive-gold);
         }
-
         .shelf-item img {
-            width: 56px;
-            height: 66px;
+            width: 48px;
+            height: 56px;
             object-fit: contain;
-            filter: drop-shadow(0 3px 3px rgba(0,0,0,0.35));
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.4));
         }
-
-        @media (max-width: 820px) and (orientation: portrait) {
-            .shelf-item img {
-                width: 40px;
-                height: 48px;
-            }
-        }
-
         .shelf-item-info {
             min-width: 0;
-            max-width: 105px;
+            flex: 1;
         }
-
         .shelf-item-name {
             font-weight: bold;
-            font-size: 0.75rem;
+            font-size: 0.82rem;
             color: #fff8e7;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
-
         .shelf-item-tag {
             display: inline-block;
             margin-top: 2px;
-            font-size: 0.64rem;
+            font-size: 0.68rem;
             background: rgba(0,0,0,0.35);
             color: #ffe082;
-            padding: 1px 5px;
+            padding: 2px 6px;
             border-radius: 6px;
             max-width: 100%;
             white-space: nowrap;
@@ -716,95 +611,81 @@
             text-overflow: ellipsis;
         }
 
-        /* ==============================================================
-           PHONE LANDSCAPE MODE FIX (Short height viewports <= 540px)
-           Splits Stage (Left) and Controls (Right) so the Gingerbread
-           Decorating Stage NEVER disappears!
-        ============================================================== */
-        @media (max-height: 540px) and (orientation: landscape) {
-            header {
-                padding: 2px 8px;
-            }
-            .header-banner {
-                padding: 1px 12px;
-                border-width: 2px;
-            }
-            .header-banner h1 {
-                font-size: 0.85rem;
-            }
+        /* =========================================================
+           PORTRAIT TABLET & PHONE RESPONSIVE LAYOUT
+        ========================================================= */
+        @media (max-width: 850px) and (orientation: portrait) {
             .app-container {
-                grid-template-columns: 1fr 145px;
-                grid-template-rows: 1fr;
-                padding: 4px 6px;
-                gap: 6px;
+                flex-direction: column;
+                padding: 6px 8px;
+                gap: 8px;
             }
-            .panel {
-                padding: 4px 6px;
-                border-radius: 12px;
-            }
-            .step-badge, .hint-banner {
-                display: none !important;
-            }
-            .workshop-body {
-                flex-direction: row;
-                align-items: stretch;
-                gap: 6px;
+            .main-panel {
+                flex-direction: column;
+                padding: 8px;
+                gap: 8px;
             }
             .stage-column {
-                flex: 1.15;
-                height: 100%;
-                min-width: 150px;
+                flex: 1.3;
             }
             .controls-column {
-                flex: 1;
-                height: 100%;
-                justify-content: center;
-                overflow-y: auto;
-            }
-            .stage-wrapper {
-                height: 100%;
+                flex: none;
+                max-width: 100%;
                 width: 100%;
             }
-            #gingerbread-actor {
-                height: 94%;
-                width: auto;
+            .step1-controls {
+                gap: 6px;
             }
-            .toolbar {
-                padding: 4px 6px;
-                gap: 4px 6px;
+            .tool-card {
+                padding: 6px 10px;
+                gap: 4px;
+            }
+            .swatch-btn, .size-btn {
+                padding: 6px;
+                height: 38px;
+            }
+            .stats-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 6px;
+            }
+            .shelf-panel {
+                width: 100%;
+                padding: 6px 10px;
+            }
+            .shelf-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
                 margin-bottom: 4px;
             }
-            .play-controls {
-                margin-top: 0;
-                padding: 4px 6px;
-            }
-            .story-prompt-box {
-                font-size: 0.64rem;
-                padding: 2px 5px;
-            }
-            .btn {
-                padding: 3px 7px;
-                font-size: 0.68rem;
-            }
             .shelf-rack {
-                grid-template-columns: 1fr;
+                flex-direction: row;
+                overflow-x: auto;
+                overflow-y: hidden;
+                height: 68px;
                 padding: 4px;
-                gap: 4px;
-            }
-            .shelf-subtitle {
-                display: none;
             }
             .shelf-item {
-                display: flex;
-                align-items: center;
-                gap: 4px;
-                padding: 3px 5px;
-                text-align: left;
+                width: 165px;
             }
-            .shelf-item img {
-                width: 34px;
-                height: 40px;
-            }
+        }
+
+        /* =========================================================
+           PHONE LANDSCAPE COMPACT FIX (Short height <= 540px)
+        ========================================================= */
+        @media (max-height: 540px) and (orientation: landscape) {
+            header { padding: 3px 8px; }
+            .header-bar { padding: 2px 12px; }
+            .app-container { padding: 4px 8px; gap: 6px; }
+            .main-panel { padding: 6px; gap: 8px; }
+            .tool-card { padding: 5px 8px; gap: 4px; }
+            .swatch-btn, .size-btn { padding: 4px 6px; height: 32px; font-size: 0.74rem; }
+            .btn-finish-large { padding: 7px 10px !important; font-size: 0.85rem !important; }
+            .btn { padding: 5px 8px; font-size: 0.72rem; }
+            .stat-box { padding: 4px 6px; font-size: 0.72rem; }
+            .story-prompt-box { padding: 4px 6px; font-size: 0.68rem; }
+            .shelf-panel { width: 170px; padding: 6px; }
         }
 
         /* Pokémon-Style Card Export Modal */
@@ -819,11 +700,7 @@
             padding: 8px;
             backdrop-filter: blur(4px);
         }
-
-        .card-modal-overlay.show {
-            display: flex;
-        }
-
+        .card-modal-overlay.show { display: flex; }
         .card-modal-box {
             background: var(--cream-bg);
             border: 3px solid var(--festive-gold);
@@ -838,14 +715,12 @@
             gap: 6px;
             box-shadow: 0 12px 32px rgba(0,0,0,0.5);
         }
-
         .card-modal-title {
             margin: 0;
             font-size: 0.98rem;
             color: var(--festive-red);
             text-align: center;
         }
-
         .card-preview-img {
             max-height: 60dvh;
             max-width: 100%;
@@ -857,7 +732,6 @@
             -webkit-user-select: auto;
             -webkit-touch-callout: default;
         }
-
         .card-modal-tip {
             margin: 0;
             font-size: 0.72rem;
@@ -869,7 +743,6 @@
             border-radius: 10px;
             border: 1px dashed #ffb74d;
         }
-
         .card-modal-actions {
             display: flex;
             gap: 6px;
@@ -885,41 +758,37 @@
 <div class="snow-container" id="snow-container"></div>
 
 <header>
-    <div class="header-banner">
-        <h1>🎄 聖誕薑餅人工作坊 🍪</h1>
-        <p>設計專屬你嘅薑餅人，同佢一齊玩同埋匯出專屬故事閃卡啦！</p>
+    <div class="header-bar">
+        <h1 class="header-title">🎄 聖誕薑餅人工作坊 🍪</h1>
+        <div class="step-pills">
+            <div class="step-pill active" id="pill-step1">步驟 1：畫糖霜裝飾 🎨</div>
+            <div class="step-pill" id="pill-step2">步驟 2：強項弱點與收藏架 🌟</div>
+        </div>
     </div>
 </header>
 
 <main class="app-container">
-    <!-- Main Interactive Workshop Panel -->
-    <section class="panel main-panel">
-        <div class="step-badge" id="mode-badge">步驟 1：揀餅底同埋畫糖霜裝飾 🎨</div>
-
-        <!-- Hint Banner in Play Mode -->
-        <div class="hint-banner" id="play-hint" style="display: none;">
-            👋 摸下薑餅人或撳下面能力卡，佢會講出自己嘅強項同弱點！亦可以拖曳帶佢行～
-        </div>
-
-        <div class="workshop-body">
-            <!-- Stage Area Column -->
-            <div class="stage-column">
-                <div class="stage-wrapper" id="stage-wrapper">
-                    <!-- Compact Top Speech Bubble inside Stage Wrapper so it never blocks the Gingerbread Man -->
-                    <div class="speech-bubble" id="speech-bubble">哈囉！聖誕快樂！🎄</div>
-                    <div id="gingerbread-actor">
-                        <canvas id="gb-canvas" width="320" height="380"></canvas>
-                    </div>
+    <!-- Main Workshop Panel -->
+    <section class="main-panel">
+        <!-- Big Gingerbread Stage (Left on Tablet/Landscape, Top on Portrait) -->
+        <div class="stage-column">
+            <div class="stage-wrapper" id="stage-wrapper">
+                <div class="speech-bubble" id="speech-bubble">哈囉！聖誕快樂！🎄</div>
+                <div id="gingerbread-actor">
+                    <canvas id="gb-canvas" width="320" height="380"></canvas>
                 </div>
             </div>
+        </div>
 
-            <!-- Controls & Tools Column -->
-            <div class="controls-column">
-                <!-- Decorating Toolbar -->
-                <div class="toolbar" id="decorate-toolbar">
-                    <!-- Base Color Picker -->
-                    <div class="tool-group">
-                        <span class="tool-label">🍪 餅底：</span>
+        <!-- Right / Bottom Controls Column -->
+        <div class="controls-column">
+            <!-- ==========================================
+                 STEP 1: SPACIOUS DECORATING CONTROLS
+            ========================================== -->
+            <div class="step1-controls" id="step1-controls">
+                <div class="tool-card">
+                    <div class="tool-title">🍪 1. 揀選薑餅人餅底</div>
+                    <div class="swatch-row">
                         <button class="swatch-btn" data-base="pale" onclick="selectBase('pale')">
                             <span class="color-dot" style="background: #eab676;"></span>淺色
                         </button>
@@ -930,90 +799,91 @@
                             <span class="color-dot" style="background: #5c3a21;"></span>朱古力
                         </button>
                     </div>
+                </div>
 
-                    <!-- Icing Color Picker -->
-                    <div class="tool-group">
-                        <span class="tool-label">🖍️ 糖霜：</span>
+                <div class="tool-card">
+                    <div class="tool-title">🖍️ 2. 揀選糖霜顏色（單點或畫線都得！）</div>
+                    <div class="swatch-row">
                         <button class="swatch-btn active" data-icing="#ffffff" onclick="selectIcing('#ffffff', this)">
-                            <span class="color-dot" style="background: #ffffff;"></span>白
+                            <span class="color-dot" style="background: #ffffff;"></span>白色
                         </button>
                         <button class="swatch-btn" data-icing="#e53935" onclick="selectIcing('#e53935', this)">
-                            <span class="color-dot" style="background: #e53935;"></span>紅
+                            <span class="color-dot" style="background: #e53935;"></span>紅色
                         </button>
                         <button class="swatch-btn" data-icing="#43a047" onclick="selectIcing('#43a047', this)">
-                            <span class="color-dot" style="background: #43a047;"></span>綠
-                        </button>
-                    </div>
-
-                    <!-- Brush Size -->
-                    <div class="tool-group">
-                        <span class="tool-label">粗幼：</span>
-                        <button class="size-btn" onclick="selectSize(6, this)" title="幼線">
-                            <span style="width:5px;height:5px;background:#5d4037;border-radius:50%;display:block;"></span>
-                        </button>
-                        <button class="size-btn active" onclick="selectSize(12, this)" title="中線">
-                            <span style="width:10px;height:10px;background:#5d4037;border-radius:50%;display:block;"></span>
-                        </button>
-                        <button class="size-btn" onclick="selectSize(20, this)" title="粗糖霜">
-                            <span style="width:15px;height:15px;background:#5d4037;border-radius:50%;display:block;"></span>
+                            <span class="color-dot" style="background: #43a047;"></span>綠色
                         </button>
                     </div>
                 </div>
 
-                <!-- Decorate Mode Buttons -->
-                <div class="action-bar" id="decorate-actions">
+                <div class="tool-card">
+                    <div class="tool-title">✨ 3. 糖霜粗幼（撳一點即變糖果粒！）</div>
+                    <div class="swatch-row">
+                        <button class="size-btn" onclick="selectSize(8, this)">
+                            <span style="width:7px;height:7px;background:#5d4037;border-radius:50%;display:inline-block;"></span>幼線
+                        </button>
+                        <button class="size-btn active" onclick="selectSize(14, this)">
+                            <span style="width:12px;height:12px;background:#5d4037;border-radius:50%;display:inline-block;"></span>中線
+                        </button>
+                        <button class="size-btn" onclick="selectSize(22, this)">
+                            <span style="width:17px;height:17px;background:#5d4037;border-radius:50%;display:inline-block;"></span>粗粒
+                        </button>
+                    </div>
+                </div>
+
+                <div class="step1-actions">
                     <button class="btn btn-outline" onclick="undoStroke()">↩️ 復原上一筆</button>
                     <button class="btn btn-outline" onclick="clearIcing()">🧹 清除糖霜</button>
-                    <button class="btn btn-green" onclick="finishDecorating()">✨ 完成裝飾！</button>
+                    <button class="btn btn-green btn-finish-large" onclick="finishDecorating()">✨ 完成裝飾！（進入步驟 2）➔</button>
+                </div>
+            </div>
+
+            <!-- ==========================================
+                 STEP 2: STRENGTHS, WEAKNESSES & ACTIONS
+            ========================================== -->
+            <div class="step2-controls" id="step2-controls">
+                <div class="name-card">
+                    <label for="gb-name" style="font-weight:bold;font-size:0.85rem;">🏷️ 名字：</label>
+                    <input type="text" id="gb-name" class="name-input" placeholder="薑餅人名字" maxlength="12" value="快樂薑餅仔" oninput="updateStoryPrompt()">
+                    <button class="btn btn-outline" style="padding:5px 9px;font-size:0.75rem;" onclick="rollTraits()">🎲 重抽能力</button>
                 </div>
 
-                <!-- Play & Name Mode Controls -->
-                <div class="play-controls" id="play-controls">
-                    <div class="top-play-row">
-                        <div class="name-group">
-                            <label for="gb-name" style="font-weight:bold;font-size:0.8rem;">🏷️ 名字：</label>
-                            <input type="text" id="gb-name" class="name-input" placeholder="薑餅人名字" maxlength="12" value="快樂薑餅仔" oninput="updateStoryPrompt()">
+                <div class="stats-card">
+                    <div class="stats-grid">
+                        <div class="stat-box stat-strength" onclick="speakStrength()" title="撳一下聽薑餅人講強項！">
+                            <strong>💪 強項（撳我識講嘢）：</strong>
+                            <div id="strength-text" style="font-weight:bold;margin-top:2px;">載入中...</div>
                         </div>
-                        <button class="btn btn-outline" style="padding:3px 8px;font-size:0.72rem;" onclick="rollTraits()">🎲 重新抽強項與弱點</button>
+                        <div class="stat-box stat-weakness" onclick="speakWeakness()" title="撳一下聽薑餅人講弱點！">
+                            <strong>💦 弱點（撳我識講嘢）：</strong>
+                            <div id="weakness-text" style="font-weight:bold;margin-top:2px;">載入中...</div>
+                        </div>
                     </div>
+                    <div class="story-prompt-box" id="story-prompt-box">
+                        💡 <strong>故事開頭：</strong>載入中...
+                    </div>
+                </div>
 
-                    <div class="stats-card">
-                        <div class="stats-grid">
-                            <div class="stat-box stat-strength" onclick="speakStrength()" title="撳一下聽薑餅人講強項！">
-                                <strong>💪 強項：</strong>
-                                <div id="strength-text" style="font-weight:bold;">載入中...</div>
-                            </div>
-                            <div class="stat-box stat-weakness" onclick="speakWeakness()" title="撳一下聽薑餅人講弱點！">
-                                <strong>👎 弱點：</strong>
-                                <div id="weakness-text" style="font-weight:bold;">載入中...</div>
-                            </div>
-                        </div>
-                        <div class="story-prompt-box" id="story-prompt-box">
-                            💡 <strong>故事小靈感：</strong>載入中...
-                        </div>
-                    </div>
-
-                    <div class="action-bar">
-                        <button class="btn btn-gold" onclick="triggerWaveAndHi()">👋 揮手傾偈</button>
-                        <button class="btn btn-purple" id="jump-flip-btn" onclick="triggerJumpAndFlip()">🤸 跳起翻筋斗</button>
-                        <button class="btn btn-blue" onclick="exportPokemonCard()">🃏 匯出閃卡</button>
-                        <button class="btn btn-red" onclick="saveToShelf()">📥 放上收藏架</button>
-                        <button class="btn btn-green" onclick="startNewGingerbread()">➕ 整新薑餅人</button>
-                    </div>
+                <div class="step2-action-grid">
+                    <button class="btn btn-gold" onclick="triggerWaveAndHi()">👋 揮手傾偈</button>
+                    <button class="btn btn-purple" id="jump-flip-btn" onclick="triggerJumpAndFlip()">🤸 跳起翻筋斗</button>
+                    <button class="btn btn-blue" onclick="exportPokemonCard()">🃏 匯出閃卡</button>
+                    <button class="btn btn-red" onclick="saveToShelf()">📥 放上收藏架</button>
+                    <button class="btn btn-green btn-full" onclick="startNewGingerbread()">➕ 整另一隻新薑餅人</button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Right / Bottom Panel: Wooden Collection Shelf -->
-    <aside class="panel shelf-panel">
+    <!-- Step 2 Only: Wooden Collection Shelf -->
+    <aside class="shelf-panel" id="shelf-panel">
         <div class="shelf-header">
             <h2 class="shelf-title">🪵 薑餅人收藏架</h2>
             <p class="shelf-subtitle">撳一下叫佢出嚟玩</p>
         </div>
         <div class="shelf-rack" id="shelf-rack">
             <div class="shelf-empty" id="shelf-empty">
-                暫時未有收藏～畫完放上嚟啦！🍪
+                暫時未有收藏～撳「📥 放上收藏架」儲存啦！🍪
             </div>
         </div>
     </aside>
@@ -1039,7 +909,7 @@
     ========================================== */
     const snowContainer = document.getElementById('snow-container');
     const snowSymbols = ['❄', '❅', '❆', '•'];
-    for (let i = 0; i < 18; i++) {
+    for (let i = 0; i < 16; i++) {
         const flake = document.createElement('div');
         flake.className = 'snowflake';
         flake.textContent = snowSymbols[Math.floor(Math.random() * snowSymbols.length)];
@@ -1051,42 +921,23 @@
     }
 
     /* ==========================================
-       2. GAME STATE & 15 STORY-PROMPTING TRAITS (NO BRACKETS)
+       2. GAME STATE & 15 STORY-PROMPTING TRAITS
     ========================================== */
     const BASE_COLORS = {
-        pale:   {
-            fill: '#eab676',
-            border: '#c68b45',
-            label: '原味淺色系',
-            cardBg1: '#fff8e1',
-            cardBg2: '#ffe082',
-            cardAccent: '#f57f17',
-            badgeIcon: '🍪',
-            hp: '80'
+        pale: {
+            fill: '#eab676', border: '#c68b45', label: '原味淺色系',
+            cardBg1: '#fff8e1', cardBg2: '#ffe082', cardAccent: '#f57f17', badgeIcon: '🍪', hp: '80'
         },
         golden: {
-            fill: '#c67d3b',
-            border: '#8f5219',
-            label: '經典金黃系',
-            cardBg1: '#fff3e0',
-            cardBg2: '#ffb74d',
-            cardAccent: '#e65100',
-            badgeIcon: '🔥',
-            hp: '90'
+            fill: '#c67d3b', border: '#8f5219', label: '經典金黃系',
+            cardBg1: '#fff3e0', cardBg2: '#ffb74d', cardAccent: '#e65100', badgeIcon: '🔥', hp: '90'
         },
-        dark:   {
-            fill: '#5c3a21',
-            border: '#38200f',
-            label: '濃郁朱古力系',
-            cardBg1: '#efebe9',
-            cardBg2: '#bcaaa4',
-            cardAccent: '#4e342e',
-            badgeIcon: '🍫',
-            hp: '100'
+        dark: {
+            fill: '#5c3a21', border: '#38200f', label: '濃郁朱古力系',
+            cardBg1: '#efebe9', cardBg2: '#bcaaa4', cardAccent: '#4e342e', badgeIcon: '🍫', hp: '100'
         }
     };
 
-    // 15 Strengths designed to prompt story events
     const STRENGTH_POOL = [
         '識聽小動物講嘢，收到森林求救信 🐿️',
         '跑得快過聖誕鹿車，可以趕去救人 ⚡',
@@ -1105,7 +956,6 @@
         '大聲一叫就可以喚醒沉睡緊嘅聖誕精靈 📣'
     ];
 
-    // 15 Weaknesses without any brackets
     const WEAKNESS_POOL = [
         '怕水 💧',
         '怕黑 🌑',
@@ -1127,16 +977,13 @@
     let mode = 'decorate';
     let currentBase = 'golden';
     let currentIcingColor = '#ffffff';
-    let currentBrushSize = 12;
+    let currentBrushSize = 14;
 
     let strokes = [];
     let currentStroke = null;
     let isDrawing = false;
 
-    let currentTraits = {
-        strength: '',
-        weakness: ''
-    };
+    let currentTraits = { strength: '', weakness: '' };
 
     let waveAngle = 0;
     let isWaving = false;
@@ -1154,7 +1001,7 @@
     let lastGeneratedCardBlob = null;
 
     /* ==========================================
-       3. CANVAS & GEOMETRY SETUP
+       3. CANVAS & GEOMETRY SETUP (WITH DOT-DRAWING FIX)
     ========================================== */
     const canvas = document.getElementById('gb-canvas');
     const ctx = canvas.getContext('2d');
@@ -1184,11 +1031,10 @@
     function renderGingerbread() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         const palette = BASE_COLORS[currentBase];
-
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
 
-        // --- 1. Draw Main Body Outline & Base ---
+        // 1. Main Body Outline
         ctx.save();
         ctx.shadowColor = 'rgba(0, 0, 0, 0.22)';
         ctx.shadowBlur = 10;
@@ -1196,55 +1042,28 @@
 
         ctx.strokeStyle = palette.border;
         ctx.lineWidth = 48;
-        ctx.beginPath();
-        ctx.moveTo(125, 145);
-        ctx.lineTo(52, 135);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(138, 220);
-        ctx.lineTo(105, 325);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(182, 220);
-        ctx.lineTo(215, 325);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(125, 145); ctx.lineTo(52, 135); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(138, 220); ctx.lineTo(105, 325); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(182, 220); ctx.lineTo(215, 325); ctx.stroke();
 
         ctx.fillStyle = palette.border;
-        ctx.beginPath();
-        ctx.arc(160, 78, 52, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.roundRect(114, 114, 92, 122, 38);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(160, 78, 52, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(114, 114, 92, 122, 38); ctx.fill();
         ctx.restore();
 
-        // --- Inner Fill of Main Body ---
+        // Inner Body Fill
         ctx.save();
         ctx.strokeStyle = palette.fill;
         ctx.lineWidth = 40;
-        ctx.beginPath();
-        ctx.moveTo(125, 145);
-        ctx.lineTo(52, 135);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(138, 220);
-        ctx.lineTo(105, 325);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(182, 220);
-        ctx.lineTo(215, 325);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(125, 145); ctx.lineTo(52, 135); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(138, 220); ctx.lineTo(105, 325); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(182, 220); ctx.lineTo(215, 325); ctx.stroke();
 
         ctx.fillStyle = palette.fill;
-        ctx.beginPath();
-        ctx.arc(160, 78, 48, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        ctx.roundRect(118, 118, 84, 115, 35);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(160, 78, 48, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(118, 118, 84, 115, 35); ctx.fill();
 
+        // Rosy cheeks
         ctx.fillStyle = 'rgba(255, 138, 128, 0.35)';
         ctx.beginPath();
         ctx.arc(132, 86, 9, 0, Math.PI * 2);
@@ -1252,13 +1071,11 @@
         ctx.fill();
         ctx.restore();
 
-        // --- 2. Draw Body Icing Strokes ---
+        // 2. Body Icing Strokes
         const allStrokes = currentStroke ? [...strokes, currentStroke] : strokes;
-        allStrokes.forEach(stroke => {
-            drawStrokeSegment(stroke, 'body');
-        });
+        allStrokes.forEach(stroke => drawStrokeSegment(stroke, 'body'));
 
-        // --- 3. Draw Waving Right Arm ---
+        // 3. Waving Right Arm + Right Arm Icing
         ctx.save();
         ctx.translate(RIGHT_SHOULDER.x, RIGHT_SHOULDER.y);
         ctx.rotate(waveAngle);
@@ -1266,30 +1083,27 @@
 
         ctx.strokeStyle = palette.border;
         ctx.lineWidth = 48;
-        ctx.beginPath();
-        ctx.moveTo(RIGHT_SHOULDER.x, RIGHT_SHOULDER.y);
-        ctx.lineTo(RIGHT_HAND_BASE.x, RIGHT_HAND_BASE.y);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(RIGHT_SHOULDER.x, RIGHT_SHOULDER.y); ctx.lineTo(RIGHT_HAND_BASE.x, RIGHT_HAND_BASE.y); ctx.stroke();
 
         ctx.strokeStyle = palette.fill;
         ctx.lineWidth = 40;
-        ctx.beginPath();
-        ctx.moveTo(RIGHT_SHOULDER.x, RIGHT_SHOULDER.y);
-        ctx.lineTo(RIGHT_HAND_BASE.x, RIGHT_HAND_BASE.y);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(RIGHT_SHOULDER.x, RIGHT_SHOULDER.y); ctx.lineTo(RIGHT_HAND_BASE.x, RIGHT_HAND_BASE.y); ctx.stroke();
 
         ctx.fillStyle = palette.fill;
-        ctx.beginPath();
-        ctx.arc(RIGHT_SHOULDER.x - 5, RIGHT_SHOULDER.y, 22, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(RIGHT_SHOULDER.x - 5, RIGHT_SHOULDER.y, 22, 0, Math.PI * 2); ctx.fill();
 
-        allStrokes.forEach(stroke => {
-            drawStrokeSegment(stroke, 'rightArm');
-        });
-
+        allStrokes.forEach(stroke => drawStrokeSegment(stroke, 'rightArm'));
         ctx.restore();
     }
 
+    /* ==============================================================
+       TABLET DOT & STROKE RENDERING FIX:
+       On tablets, tapping a finger often fires pointerdown + several
+       tiny pointermove events at the exact same spot (0px movement).
+       In HTML5 Canvas, moveTo(x,y) -> lineTo(x,y) with 0 length is
+       sometimes not rendered by mobile GPUs, and a single point at
+       the boundary also needs a filled circle so dots ALWAYS appear!
+    ============================================================== */
     function drawStrokeSegment(stroke, targetPart) {
         const pts = stroke.points;
         if (!pts || pts.length === 0) return;
@@ -1300,60 +1114,66 @@
         ctx.lineWidth = stroke.size;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-
         ctx.shadowColor = 'rgba(0, 0, 0, 0.2)';
         ctx.shadowBlur = 3;
         ctx.shadowOffsetY = 2;
 
-        if (pts.length === 1) {
-            if (pts[0].part === targetPart) {
-                ctx.beginPath();
-                ctx.arc(pts[0].x, pts[0].y, stroke.size / 2, 0, Math.PI * 2);
-                ctx.fill();
-            }
-            ctx.restore();
-            return;
-        }
-
-        ctx.beginPath();
-        let pathStarted = false;
+        // Always draw a round dot at the starting point of each segment
+        // so that single taps or micro-taps on tablets ALWAYS draw a visible dot!
         for (let i = 0; i < pts.length; i++) {
             const p = pts[i];
             if (p.part === targetPart) {
-                if (!pathStarted) {
-                    ctx.moveTo(p.x, p.y);
-                    pathStarted = true;
-                } else {
-                    ctx.lineTo(p.x, p.y);
+                const isSegmentStart = (i === 0 || pts[i - 1].part !== targetPart);
+                if (isSegmentStart) {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, stroke.size / 2, 0, Math.PI * 2);
+                    ctx.fill();
                 }
-            } else {
-                pathStarted = false;
             }
         }
-        ctx.stroke();
+
+        // Also stroke the continuous path for lines
+        if (pts.length > 1) {
+            ctx.beginPath();
+            let pathStarted = false;
+            for (let i = 0; i < pts.length; i++) {
+                const p = pts[i];
+                if (p.part === targetPart) {
+                    if (!pathStarted) {
+                        ctx.moveTo(p.x, p.y);
+                        // Tiny 0.1px nudge guarantees zero-length mobile strokes render
+                        ctx.lineTo(p.x + 0.1, p.y + 0.1);
+                        pathStarted = true;
+                    } else {
+                        ctx.lineTo(p.x, p.y);
+                    }
+                } else {
+                    pathStarted = false;
+                }
+            }
+            ctx.stroke();
+        }
+
         ctx.restore();
     }
 
     /* ==========================================
-       4. POINTER / TOUCH EVENTS (DRAWING & PLAY)
+       4. TABLET TOUCH & POINTER EVENTS
     ========================================== */
-    function getCanvasCoordinates(e) {
+    function getCanvasCoordinates(clientX, clientY) {
         const rect = canvas.getBoundingClientRect();
         const scaleX = canvas.width / rect.width;
         const scaleY = canvas.height / rect.height;
         return {
-            x: (e.clientX - rect.left) * scaleX,
-            y: (e.clientY - rect.top) * scaleY
+            x: (clientX - rect.left) * scaleX,
+            y: (clientY - rect.top) * scaleY
         };
     }
 
-    canvas.addEventListener('pointerdown', (e) => {
-        e.preventDefault();
-        canvas.setPointerCapture(e.pointerId);
-
+    function startDrawingOrDragging(clientX, clientY) {
         if (mode === 'decorate') {
             isDrawing = true;
-            const pos = getCanvasCoordinates(e);
+            const pos = getCanvasCoordinates(clientX, clientY);
             const part = isPointOnRightArm(pos.x, pos.y) ? 'rightArm' : 'body';
             currentStroke = {
                 color: currentIcingColor,
@@ -1364,34 +1184,36 @@
         } else if (mode === 'play') {
             isDraggingActor = true;
             pointerMovedDistance = 0;
-            dragStartX = e.clientX - actorOffsetX;
-            dragStartY = e.clientY - actorOffsetY;
+            dragStartX = clientX - actorOffsetX;
+            dragStartY = clientY - actorOffsetY;
         }
-    });
+    }
 
-    canvas.addEventListener('pointermove', (e) => {
+    function moveDrawingOrDragging(clientX, clientY) {
         if (mode === 'decorate' && isDrawing && currentStroke) {
-            e.preventDefault();
-            const pos = getCanvasCoordinates(e);
-            const part = isPointOnRightArm(pos.x, pos.y) ? 'rightArm' : 'body';
-            currentStroke.points.push({ x: pos.x, y: pos.y, part });
-            renderGingerbread();
+            const pos = getCanvasCoordinates(clientX, clientY);
+            const lastPt = currentStroke.points[currentStroke.points.length - 1];
+            // Only push a new point if finger moved at least 1.5 canvas pixels
+            if (!lastPt || Math.hypot(pos.x - lastPt.x, pos.y - lastPt.y) >= 1.5) {
+                const part = isPointOnRightArm(pos.x, pos.y) ? 'rightArm' : 'body';
+                currentStroke.points.push({ x: pos.x, y: pos.y, part });
+                renderGingerbread();
+            }
         } else if (mode === 'play' && isDraggingActor) {
-            e.preventDefault();
-            const newOffsetX = e.clientX - dragStartX;
-            const newOffsetY = e.clientY - dragStartY;
+            const newOffsetX = clientX - dragStartX;
+            const newOffsetY = clientY - dragStartY;
             pointerMovedDistance += Math.hypot(newOffsetX - actorOffsetX, newOffsetY - actorOffsetY);
 
             const maxX = Math.max(20, (stageWrapper.clientWidth - actor.clientWidth) / 2);
             const maxY = Math.max(15, (stageWrapper.clientHeight - actor.clientHeight) / 2);
+
             actorOffsetX = Math.max(-maxX, Math.min(maxX, newOffsetX));
             actorOffsetY = Math.max(-maxY, Math.min(maxY, newOffsetY));
-
             actor.style.transform = `translate(${actorOffsetX}px, ${actorOffsetY}px)`;
         }
-    });
+    }
 
-    function handlePointerEnd(e) {
+    function endDrawingOrDragging() {
         if (mode === 'decorate' && isDrawing) {
             isDrawing = false;
             if (currentStroke) {
@@ -1407,11 +1229,49 @@
         }
     }
 
-    canvas.addEventListener('pointerup', handlePointerEnd);
-    canvas.addEventListener('pointercancel', handlePointerEnd);
+    // Unified Pointer Events + Touch Fallbacks for maximum tablet browser compatibility
+    if (window.PointerEvent) {
+        canvas.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+            startDrawingOrDragging(e.clientX, e.clientY);
+        }, { passive: false });
+
+        canvas.addEventListener('pointermove', (e) => {
+            if (!isDrawing && !isDraggingActor) return;
+            e.preventDefault();
+            moveDrawingOrDragging(e.clientX, e.clientY);
+        }, { passive: false });
+
+        canvas.addEventListener('pointerup', (e) => {
+            e.preventDefault();
+            endDrawingOrDragging();
+        }, { passive: false });
+
+        canvas.addEventListener('pointercancel', () => {
+            endDrawingOrDragging();
+        });
+    } else {
+        canvas.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            const t = e.touches[0];
+            if (t) startDrawingOrDragging(t.clientX, t.clientY);
+        }, { passive: false });
+
+        canvas.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            const t = e.touches[0];
+            if (t) moveDrawingOrDragging(t.clientX, t.clientY);
+        }, { passive: false });
+
+        canvas.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            endDrawingOrDragging();
+        }, { passive: false });
+    }
 
     /* ==========================================
-       5. WAVING, JUMP/FLIP & TRAIT-MATCHING SPEECH BUBBLE
+       5. WAVING, JUMP/FLIP & SPEECH BUBBLE
     ========================================== */
     let speechTimeout = null;
     let toggleFlipNext = true;
@@ -1439,8 +1299,8 @@
         speechBubble.classList.remove('bubble-strength', 'bubble-weakness');
         if (bubbleType === 'strength') speechBubble.classList.add('bubble-strength');
         if (bubbleType === 'weakness') speechBubble.classList.add('bubble-weakness');
-        speechBubble.classList.add('show');
 
+        speechBubble.classList.add('show');
         if (speechTimeout) clearTimeout(speechTimeout);
         speechTimeout = setTimeout(() => {
             speechBubble.classList.remove('show');
@@ -1450,22 +1310,12 @@
     function getTraitSpeech(modeType) {
         const s = currentTraits.strength || '跑得快';
         const w = currentTraits.weakness || '怕水 💧';
-
         if (modeType === 'strength') {
-            return {
-                text: `我最叻係「${s}」！💪`,
-                type: 'strength'
-            };
+            return { text: `我最叻係「${s}」！💪`, type: 'strength' };
         } else if (modeType === 'weakness') {
-            return {
-                text: `我嘅弱點係「${w}」呀！👎`,
-                type: 'weakness'
-            };
+            return { text: `我嘅弱點係「${w}」呀！💦`, type: 'weakness' };
         } else {
-            return {
-                text: `我最叻「${s}」，但弱點係「${w}」！✨`,
-                type: 'default'
-            };
+            return { text: `我最叻「${s}」，但弱點係「${w}」！✨`, type: 'default' };
         }
     }
 
@@ -1481,7 +1331,7 @@
             canvas.classList.remove('anim-flip', 'anim-jump', 'anim-no-jump');
             void canvas.offsetWidth;
             canvas.classList.add('anim-no-jump');
-            showSpeechBubble(`哎呀～我嘅弱點係「${currentTraits.weakness}」，所以跳唔起又翻唔到筋斗呀！👎`, 'weakness');
+            showSpeechBubble(`哎呀～我嘅弱點係「${currentTraits.weakness}」，所以跳唔起又翻唔到筋斗呀！💦`, 'weakness');
             return;
         }
         const speech = getTraitSpeech('weakness');
@@ -1491,14 +1341,9 @@
     function cycleTraitSpeech() {
         const speech = getTraitSpeech(nextTraitTalkToggle);
         showSpeechBubble(speech.text, speech.type);
-
-        if (nextTraitTalkToggle === 'both') {
-            nextTraitTalkToggle = 'strength';
-        } else if (nextTraitTalkToggle === 'strength') {
-            nextTraitTalkToggle = 'weakness';
-        } else {
-            nextTraitTalkToggle = 'both';
-        }
+        if (nextTraitTalkToggle === 'both') nextTraitTalkToggle = 'strength';
+        else if (nextTraitTalkToggle === 'strength') nextTraitTalkToggle = 'weakness';
+        else nextTraitTalkToggle = 'both';
     }
 
     function startWaveMotion() {
@@ -1521,14 +1366,12 @@
         canvas.classList.remove('anim-flip', 'anim-jump', 'anim-no-jump');
         void canvas.offsetWidth;
 
-        // If weakness is 唔識跳起, the gingerbread man CANNOT jump or flip!
         if (hasCannotJumpWeakness()) {
             canvas.classList.add('anim-no-jump');
-            showSpeechBubble(`哎呀～我「${currentTraits.weakness}」，跳唔起又翻唔到筋斗呀！👎`, 'weakness');
+            showSpeechBubble(`哎呀～我「${currentTraits.weakness}」，跳唔起又翻唔到筋斗呀！💦`, 'weakness');
             return;
         }
 
-        // Also if the speech bubble is about to announce a weakness that is 唔識跳起, block jump
         if (toggleFlipNext) {
             canvas.classList.add('anim-flip');
         } else {
@@ -1544,11 +1387,12 @@
             canvas.classList.remove('anim-flip', 'anim-jump', 'anim-no-jump');
             void canvas.offsetWidth;
             canvas.classList.add('anim-no-jump');
+
             if (nextTraitTalkToggle === 'strength') {
                 speakStrength();
                 nextTraitTalkToggle = 'weakness';
             } else {
-                showSpeechBubble(`哎呀～我「${currentTraits.weakness}」，只可以揮手唔識跳呀！👎`, 'weakness');
+                showSpeechBubble(`哎呀～我「${currentTraits.weakness}」，只可以揮手唔識跳呀！💦`, 'weakness');
                 nextTraitTalkToggle = 'strength';
             }
         } else {
@@ -1575,7 +1419,7 @@
     }
 
     /* ==========================================
-       6. TOOLBAR & GAME FLOW FUNCTIONS
+       6. TWO-STEP NAVIGATION & CONTROLS
     ========================================== */
     function selectBase(baseKey) {
         currentBase = baseKey;
@@ -1633,7 +1477,7 @@
                 canvas.classList.remove('anim-flip', 'anim-jump', 'anim-no-jump');
                 void canvas.offsetWidth;
                 canvas.classList.add('anim-no-jump');
-                showSpeechBubble(`我最叻「${s}」，但弱點係「${w}」跳唔起呀！👎`, 'weakness');
+                showSpeechBubble(`我最叻「${s}」，但弱點係「${w}」跳唔起呀！💦`, 'weakness');
             } else {
                 const speech = getTraitSpeech('both');
                 showSpeechBubble(speech.text, speech.type);
@@ -1643,8 +1487,8 @@
 
     function addStarterSmileAndEyes() {
         strokes = [
-            { color: '#ffffff', size: 12, points: [{ x: 142, y: 68, part: 'body' }] },
-            { color: '#ffffff', size: 12, points: [{ x: 178, y: 68, part: 'body' }] },
+            { color: '#ffffff', size: 14, points: [{ x: 142, y: 68, part: 'body' }] },
+            { color: '#ffffff', size: 14, points: [{ x: 178, y: 68, part: 'body' }] },
             {
                 color: '#e53935',
                 size: 8,
@@ -1656,18 +1500,18 @@
                     { x: 176, y: 90, part: 'body' }
                 ]
             },
-            { color: '#43a047', size: 16, points: [{ x: 160, y: 155, part: 'body' }] },
-            { color: '#e53935', size: 16, points: [{ x: 160, y: 190, part: 'body' }] }
+            { color: '#43a047', size: 18, points: [{ x: 160, y: 155, part: 'body' }] },
+            { color: '#e53935', size: 18, points: [{ x: 160, y: 190, part: 'body' }] }
         ];
     }
 
+    // Switch from Step 1 (Decorate) -> Step 2 (Strengths/Weaknesses & Shelf)
     function finishDecorating() {
         mode = 'play';
-        document.getElementById('mode-badge').textContent = '步驟 2：改名、睇故事能力卡同埋匯出閃卡！🎉';
-        document.getElementById('decorate-toolbar').style.display = 'none';
-        document.getElementById('decorate-actions').style.display = 'none';
-        document.getElementById('play-controls').classList.add('active');
-        document.getElementById('play-hint').style.display = 'block';
+        document.body.classList.add('mode-step2');
+        document.getElementById('pill-step1').classList.remove('active');
+        document.getElementById('pill-step2').classList.add('active');
+
         stageWrapper.classList.add('play-mode-bg', 'play-cursor');
 
         if (!currentTraits.strength) {
@@ -1676,23 +1520,24 @@
             updateJumpButtonState();
             updateStoryPrompt();
         }
+
         nextTraitTalkToggle = 'both';
         triggerJumpAndFlip();
     }
 
+    // Switch back to Step 1 for a brand new Gingerbread Man
     function resetToDecorateMode() {
         mode = 'decorate';
+        document.body.classList.remove('mode-step2');
+        document.getElementById('pill-step1').classList.add('active');
+        document.getElementById('pill-step2').classList.remove('active');
+
         actorOffsetX = 0;
         actorOffsetY = 0;
         actor.style.transform = 'translate(0px, 0px)';
         canvas.classList.remove('anim-flip', 'anim-jump', 'anim-no-jump');
         speechBubble.classList.remove('show');
 
-        document.getElementById('mode-badge').textContent = '步驟 1：揀餅底同埋畫糖霜裝飾 🎨';
-        document.getElementById('decorate-toolbar').style.display = 'flex';
-        document.getElementById('decorate-actions').style.display = 'flex';
-        document.getElementById('play-controls').classList.remove('active');
-        document.getElementById('play-hint').style.display = 'none';
         stageWrapper.classList.remove('play-mode-bg', 'play-cursor');
     }
 
@@ -1712,7 +1557,6 @@
         const chars = Array.from(text);
         let line = '';
         let currentY = y;
-
         for (let i = 0; i < chars.length; i++) {
             const testLine = line + chars[i];
             const metrics = context.measureText(testLine);
@@ -1746,51 +1590,28 @@
         const strength = currentTraits.strength || '跑得快過聖誕鹿車 ⚡';
         const weakness = currentTraits.weakness || '怕水 💧';
 
-        // 1. Outer Holographic Gold Frame
         const borderGrad = cCtx.createLinearGradient(0, 0, 640, 900);
         borderGrad.addColorStop(0, '#ffe082');
         borderGrad.addColorStop(0.3, '#ffb300');
         borderGrad.addColorStop(0.5, '#fff8e1');
         borderGrad.addColorStop(0.7, '#ffa000');
         borderGrad.addColorStop(1, '#ffca28');
-
         cCtx.fillStyle = borderGrad;
-        cCtx.beginPath();
-        cCtx.roundRect(0, 0, 640, 900, 36);
-        cCtx.fill();
+        cCtx.beginPath(); cCtx.roundRect(0, 0, 640, 900, 36); cCtx.fill();
 
         cCtx.lineWidth = 4;
         cCtx.strokeStyle = '#8d6e63';
-        cCtx.beginPath();
-        cCtx.roundRect(14, 14, 612, 872, 28);
-        cCtx.stroke();
+        cCtx.beginPath(); cCtx.roundRect(14, 14, 612, 872, 28); cCtx.stroke();
 
-        // 2. Inner Elemental Card Background
         const bgGrad = cCtx.createLinearGradient(24, 24, 616, 876);
         bgGrad.addColorStop(0, baseInfo.cardBg1);
         bgGrad.addColorStop(0.6, baseInfo.cardBg2);
         bgGrad.addColorStop(1, baseInfo.cardBg1);
-
         cCtx.fillStyle = bgGrad;
-        cCtx.beginPath();
-        cCtx.roundRect(22, 22, 596, 856, 24);
-        cCtx.fill();
+        cCtx.beginPath(); cCtx.roundRect(22, 22, 596, 856, 24); cCtx.fill();
 
-        cCtx.fillStyle = 'rgba(255, 255, 255, 0.45)';
-        for (let i = 0; i < 28; i++) {
-            const sx = 40 + ((i * 97) % 560);
-            const sy = 40 + ((i * 137) % 820);
-            cCtx.beginPath();
-            cCtx.arc(sx, sy, (i % 3) + 2, 0, Math.PI * 2);
-            cCtx.fill();
-        }
-
-        // 3. Top Pokémon-Style Header Bar
         cCtx.fillStyle = baseInfo.cardAccent;
-        cCtx.beginPath();
-        cCtx.roundRect(44, 42, 118, 32, 16);
-        cCtx.fill();
-
+        cCtx.beginPath(); cCtx.roundRect(44, 42, 118, 32, 16); cCtx.fill();
         cCtx.fillStyle = '#ffffff';
         cCtx.font = 'bold 17px "PingFang HK", "Microsoft JhengHei", sans-serif';
         cCtx.textAlign = 'center';
@@ -1805,7 +1626,6 @@
         cCtx.font = 'bold 20px "PingFang HK", "Microsoft JhengHei", sans-serif';
         cCtx.textAlign = 'right';
         cCtx.fillText('HP', 478, 67);
-
         cCtx.fillStyle = '#b71c1c';
         cCtx.font = 'bold 36px "PingFang HK", "Microsoft JhengHei", sans-serif';
         cCtx.fillText(baseInfo.hp, 545, 69);
@@ -1813,41 +1633,25 @@
         cCtx.fillStyle = baseInfo.fill;
         cCtx.strokeStyle = '#ffffff';
         cCtx.lineWidth = 3;
-        cCtx.beginPath();
-        cCtx.arc(574, 57, 20, 0, Math.PI * 2);
-        cCtx.fill();
-        cCtx.stroke();
-
+        cCtx.beginPath(); cCtx.arc(574, 57, 20, 0, Math.PI * 2); cCtx.fill(); cCtx.stroke();
         cCtx.font = '20px sans-serif';
         cCtx.textAlign = 'center';
         cCtx.fillText(baseInfo.badgeIcon, 574, 64);
 
-        // 4. Character Illustration Frame
         cCtx.save();
         cCtx.shadowColor = 'rgba(0,0,0,0.22)';
         cCtx.shadowBlur = 12;
         cCtx.shadowOffsetY = 5;
-
         cCtx.fillStyle = '#ffd54f';
-        cCtx.beginPath();
-        cCtx.roundRect(46, 86, 548, 360, 18);
-        cCtx.fill();
+        cCtx.beginPath(); cCtx.roundRect(46, 86, 548, 360, 18); cCtx.fill();
         cCtx.restore();
 
         const stageGrad = cCtx.createRadialGradient(320, 266, 20, 320, 266, 280);
         stageGrad.addColorStop(0, '#ffffff');
         stageGrad.addColorStop(0.65, '#e3f2fd');
         stageGrad.addColorStop(1, '#bbdefb');
-
         cCtx.fillStyle = stageGrad;
-        cCtx.beginPath();
-        cCtx.roundRect(56, 96, 528, 340, 12);
-        cCtx.fill();
-
-        cCtx.fillStyle = '#f1f8e9';
-        cCtx.beginPath();
-        cCtx.ellipse(320, 425, 270, 42, 0, 0, Math.PI * 2);
-        cCtx.fill();
+        cCtx.beginPath(); cCtx.roundRect(56, 96, 528, 340, 12); cCtx.fill();
 
         const gbHeight = 325;
         const gbWidth = (canvas.width / canvas.height) * gbHeight;
@@ -1856,31 +1660,20 @@
         waveAngle = prevAngle;
         renderGingerbread();
 
-        // 5. Subtitle Info Strip
         cCtx.fillStyle = '#5d4037';
-        cCtx.beginPath();
-        cCtx.roundRect(64, 454, 512, 28, 14);
-        cCtx.fill();
-
+        cCtx.beginPath(); cCtx.roundRect(64, 454, 512, 28, 14); cCtx.fill();
         cCtx.fillStyle = '#ffe082';
         cCtx.font = 'bold 15px "PingFang HK", "Microsoft JhengHei", sans-serif';
         cCtx.textAlign = 'center';
         cCtx.fillText(`NO. 1225  |  屬性：${baseInfo.label}  |  聖誕限定收藏卡`, 320, 473);
 
-        // 6. Move 1: Strength Attack Section
         cCtx.fillStyle = 'rgba(255, 255, 255, 0.86)';
         cCtx.strokeStyle = '#2e7d32';
         cCtx.lineWidth = 3;
-        cCtx.beginPath();
-        cCtx.roundRect(46, 496, 548, 122, 16);
-        cCtx.fill();
-        cCtx.stroke();
+        cCtx.beginPath(); cCtx.roundRect(46, 496, 548, 122, 16); cCtx.fill(); cCtx.stroke();
 
         cCtx.fillStyle = '#2e7d32';
-        cCtx.beginPath();
-        cCtx.roundRect(62, 510, 148, 30, 15);
-        cCtx.fill();
-
+        cCtx.beginPath(); cCtx.roundRect(62, 510, 148, 30, 15); cCtx.fill();
         cCtx.fillStyle = '#ffffff';
         cCtx.font = 'bold 17px "PingFang HK", "Microsoft JhengHei", sans-serif';
         cCtx.textAlign = 'center';
@@ -1896,38 +1689,27 @@
         cCtx.textAlign = 'left';
         wrapChineseText(cCtx, strength, 66, 572, 508, 30);
 
-        // 7. Weakness Bar
         cCtx.fillStyle = '#ffebee';
         cCtx.strokeStyle = '#c62828';
         cCtx.lineWidth = 3;
-        cCtx.beginPath();
-        cCtx.roundRect(46, 632, 548, 108, 16);
-        cCtx.fill();
-        cCtx.stroke();
+        cCtx.beginPath(); cCtx.roundRect(46, 632, 548, 108, 16); cCtx.fill(); cCtx.stroke();
 
         cCtx.fillStyle = '#c62828';
-        cCtx.beginPath();
-        cCtx.roundRect(62, 646, 162, 30, 15);
-        cCtx.fill();
-
+        cCtx.beginPath(); cCtx.roundRect(62, 646, 162, 30, 15); cCtx.fill();
         cCtx.fillStyle = '#ffffff';
         cCtx.font = 'bold 17px "PingFang HK", "Microsoft JhengHei", sans-serif';
         cCtx.textAlign = 'center';
-        cCtx.fillText('👎 弱點 (傷害×2)', 143, 667);
+        cCtx.fillText('💦 弱點 (傷害×2)', 143, 667);
 
         cCtx.fillStyle = '#b71c1c';
         cCtx.font = 'bold 22px "PingFang HK", "Microsoft JhengHei", sans-serif';
         cCtx.textAlign = 'left';
         wrapChineseText(cCtx, weakness, 66, 706, 508, 28);
 
-        // 8. Story Prompt Box
         cCtx.fillStyle = '#fff8e1';
         cCtx.strokeStyle = '#ff8f00';
         cCtx.lineWidth = 2.5;
-        cCtx.beginPath();
-        cCtx.roundRect(46, 754, 548, 96, 14);
-        cCtx.fill();
-        cCtx.stroke();
+        cCtx.beginPath(); cCtx.roundRect(46, 754, 548, 96, 14); cCtx.fill(); cCtx.stroke();
 
         const storyText = `💡 故事開頭：聖誕夜，${gbName}想靠「${strength}」完成任務，但因為佢「${weakness}」遇上大危機！`;
         cCtx.fillStyle = '#e65100';
@@ -1941,19 +1723,14 @@
         cCtx.fillText('🎄 聖誕薑餅人工作坊 ★ 故事創作閃卡 🎄', 320, 868);
 
         lastGeneratedCardDataUrl = cardCanvas.toDataURL('image/png');
-        const previewImg = document.getElementById('card-preview-img');
-        previewImg.src = lastGeneratedCardDataUrl;
+        document.getElementById('card-preview-img').src = lastGeneratedCardDataUrl;
 
         cardCanvas.toBlob((blob) => {
             lastGeneratedCardBlob = blob;
             const shareBtn = document.getElementById('share-card-btn');
             if (navigator.canShare && blob) {
                 const file = new File([blob], `${gbName}_閃卡.png`, { type: 'image/png' });
-                if (navigator.canShare({ files: [file] })) {
-                    shareBtn.style.display = 'inline-flex';
-                } else {
-                    shareBtn.style.display = 'none';
-                }
+                shareBtn.style.display = navigator.canShare({ files: [file] }) ? 'inline-flex' : 'none';
             }
         }, 'image/png');
 
@@ -1981,9 +1758,7 @@
                 text: `睇下我設計嘅薑餅人「${gbName}」故事閃卡！`,
                 files: [file]
             });
-        } catch (err) {
-            // User cancelled share sheet
-        }
+        } catch (err) {}
     }
 
     function closeCardModal() {
@@ -1991,13 +1766,11 @@
     }
 
     function handleModalBackdropClick(e) {
-        if (e.target.id === 'card-modal') {
-            closeCardModal();
-        }
+        if (e.target.id === 'card-modal') closeCardModal();
     }
 
     /* ==========================================
-       8. SHELF COLLECTION SYSTEM
+       8. SHELF COLLECTION SYSTEM (SHOWN IN STEP 2)
     ========================================== */
     function saveToShelf() {
         const prevAngle = waveAngle;
@@ -2010,18 +1783,15 @@
         const name = document.getElementById('gb-name').value.trim() || '無名薑餅仔';
         const clonedStrokes = JSON.parse(JSON.stringify(strokes));
 
-        const itemData = {
+        shelfCollection.unshift({
             id: Date.now(),
             name,
             base: currentBase,
             strokes: clonedStrokes,
             traits: { ...currentTraits },
             thumbnail: dataUrl
-        };
-
-        shelfCollection.unshift(itemData);
+        });
         renderShelf();
-
         showSpeechBubble(`已放上收藏架！記得我「${currentTraits.weakness}」呀～🎉`, 'default');
     }
 
@@ -2030,11 +1800,7 @@
         rack.innerHTML = '';
 
         if (shelfCollection.length === 0) {
-            rack.innerHTML = `
-                <div class="shelf-empty">
-                    暫時未有收藏～畫完放上嚟啦！🍪
-                </div>
-            `;
+            rack.innerHTML = `<div class="shelf-empty">暫時未有收藏～撳「📥 放上收藏架」儲存啦！🍪</div>`;
             return;
         }
 
@@ -2077,6 +1843,5 @@
     addStarterSmileAndEyes();
     renderGingerbread();
 </script>
-
 </body>
 </html>
