@@ -610,6 +610,23 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
+        .shelf-delete-btn {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            border: 1px solid #ef9a9a;
+            border-radius: 8px;
+            background: #b71c1c;
+            color: #ffffff;
+            font-size: 1.15rem;
+            font-weight: bold;
+            line-height: 1;
+            cursor: pointer;
+        }
+        .shelf-delete-btn:hover {
+            background: #d32f2f;
+        }
 
         /* =========================================================
            PORTRAIT TABLET & PHONE RESPONSIVE LAYOUT
@@ -1816,8 +1833,25 @@
                 </div>
             `;
             card.onclick = () => loadFromShelf(item);
+
+            const deleteButton = document.createElement('button');
+            deleteButton.type = 'button';
+            deleteButton.className = 'shelf-delete-btn';
+            deleteButton.textContent = '×';
+            deleteButton.setAttribute('aria-label', `刪除${item.name}`);
+            deleteButton.title = '刪除呢個薑餅人';
+            deleteButton.onclick = (event) => {
+                event.stopPropagation();
+                deleteFromShelf(item);
+            };
+            card.appendChild(deleteButton);
             rack.appendChild(card);
         });
+    }
+
+    function deleteFromShelf(itemToDelete) {
+        shelfCollection = shelfCollection.filter(item => item !== itemToDelete);
+        renderShelf();
     }
 
     function loadFromShelf(item) {
